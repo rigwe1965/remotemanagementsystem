@@ -19,14 +19,14 @@ _can_scan = _role in ("admin", "superadmin", "technician")
 
 st.markdown(
     '<h1 style="margin:0">Network Discovery</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">'
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">'
     'Ping-sweep your WiFi/LAN subnet and save discovered devices</p>',
     unsafe_allow_html=True,
 )
 
 CARD = (
     "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;"
-    "border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+    "border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 )
 
 PLATFORM_ICON = {
@@ -238,41 +238,41 @@ if scan_result:
         # Table header
         st.markdown(
             '<div style="display:grid;grid-template-columns:0.5fr 1.4fr 1.5fr 1.8fr 1.2fr 0.9fr 0.8fr;'
-            'gap:8px;padding:0.45rem 1rem;background:#F4F6F4;border-radius:8px 8px 0 0;'
-            'border:1px solid #DDE8DD;border-bottom:none;'
-            'font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B">'
+            'gap:8px;padding:0.45rem 1rem;background:#F3F4F6;border-radius:8px 8px 0 0;'
+            'border:1px solid #D7DBE2;border-bottom:none;'
+            'font-size:0.72rem;font-weight:700;color:#4E5B72">'
             '<div>Type</div><div>IP Address</div><div>MAC Address</div>'
             '<div>Vendor</div><div>Platform</div><div>Status</div><div>Save</div></div>',
             unsafe_allow_html=True,
         )
 
-        rows_html = '<div style="border:1px solid #DDE8DD;border-radius:0 0 8px 8px;overflow:hidden">'
+        rows_html = '<div style="border:1px solid #D7DBE2;border-radius:0 0 8px 8px;overflow:hidden">'
         for i, host in enumerate(hosts):
-            bg = "#FFFFFF" if i % 2 == 0 else "#FAFCFA"
+            bg = "#FFFFFF" if i % 2 == 0 else "#F7F8FA"
             platform = host.get("platform", "unknown")
             icon = PLATFORM_ICON.get(platform, "—")
             status_raw = host.get("status", "up")
             status_color = BRAND["success"] if status_raw == "up" else BRAND["danger"]
             status_b = badge(status_raw, status_color)
-            plat_b = badge(platform, "#407E3C")
+            plat_b = badge(platform, "#0F766E")
             rows_html += (
                 f'<div style="display:grid;grid-template-columns:0.5fr 1.4fr 1.5fr 1.8fr 1.2fr 0.9fr 0.8fr;'
-                f'gap:8px;padding:0.5rem 1rem;background:{bg};border-bottom:1px solid #EEF2EE;'
+                f'gap:8px;padding:0.5rem 1rem;background:{bg};border-bottom:1px solid #ECEEF2;'
                 f'font-size:0.83rem;align-items:center">'
                 f'<div style="font-size:1.2rem;text-align:center">{icon}</div>'
-                f'<div style="font-weight:600;color:#1A1A1A;font-family:monospace;font-size:0.8rem">{esc(host.get("ip","—")) or "—"}</div>'
-                f'<div style="color:#6B7B6B;font-family:monospace;font-size:0.78rem">{esc(host.get("mac")) or "—"}</div>'
-                f'<div style="color:#4A5A4A;font-size:0.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(host.get("vendor","Unknown")) or "Unknown"}</div>'
+                f'<div style="font-weight:600;color:#0F1B2D;font-family:monospace;font-size:0.8rem">{esc(host.get("ip","—")) or "—"}</div>'
+                f'<div style="color:#4E5B72;font-family:monospace;font-size:0.78rem">{esc(host.get("mac")) or "—"}</div>'
+                f'<div style="color:#3A475C;font-size:0.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(host.get("vendor","Unknown")) or "Unknown"}</div>'
                 f'<div>{plat_b}</div>'
                 f'<div>{status_b}</div>'
-                f'<div style="font-size:0.75rem;color:#407E3C">auto-saved</div>'
+                f'<div style="font-size:0.75rem;color:#0F766E">auto-saved</div>'
                 f'</div>'
             )
         rows_html += '</div>'
         st.markdown(rows_html, unsafe_allow_html=True)
 
         st.markdown(
-            '<div style="font-size:0.78rem;color:#6B7B6B;margin-top:0.5rem">'
+            '<div style="font-size:0.78rem;color:#4E5B72;margin-top:0.5rem">'
             'Devices are auto-saved during the scan. Use <b>Save All</b> to re-sync or reassign to a customer.'
             '</div>',
             unsafe_allow_html=True,
@@ -286,7 +286,7 @@ elif not st.session_state["nd_polling"]:
 
     if scans:
         st.markdown(
-            f'<div style="font-size:0.85rem;color:#6B7B6B;margin-bottom:0.6rem">'
+            f'<div style="font-size:0.85rem;color:#4E5B72;margin-bottom:0.6rem">'
             f'Previous scans ({len(scans)})</div>',
             unsafe_allow_html=True,
         )
@@ -295,22 +295,22 @@ elif not st.session_state["nd_polling"]:
             color = "#22C55E" if status == "completed" else ("#EF4444" if status == "failed" else "#F59E0B")
             hosts_count = len(s.get("discovered_hosts") or [])
             st.markdown(
-                f'<div style="background:#FFF;border:1px solid #DDE8DD;border-radius:8px;'
+                f'<div style="background:#FFF;border:1px solid #D7DBE2;border-radius:8px;'
                 f'padding:0.6rem 1rem;margin-bottom:0.4rem;display:flex;align-items:center;gap:1rem;'
-                f'font-size:0.82rem;color:#1A1A1A">'
+                f'font-size:0.82rem;color:#0F1B2D">'
                 f'<span style="color:{color};font-weight:700">{status.upper()}</span>'
                 f'<span>{esc(s.get("scan_range","—")) or "—"}</span>'
-                f'<span style="color:#6B7B6B">{fmt_datetime(s.get("started_at",""))}</span>'
-                f'<span style="margin-left:auto;color:#6B7B6B">{hosts_count} host{"s" if hosts_count != 1 else ""} · {s.get("new_devices_count",0)} new</span>'
+                f'<span style="color:#4E5B72">{fmt_datetime(s.get("started_at",""))}</span>'
+                f'<span style="margin-left:auto;color:#4E5B72">{hosts_count} host{"s" if hosts_count != 1 else ""} · {s.get("new_devices_count",0)} new</span>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
     else:
         st.markdown(
             '<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;'
-            'border:1px solid #DDE8DD;color:#6B7B6B;margin-top:0.5rem">'
-            '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-satellite-dish" style="color:#6B7B6B"></i></div>'
-            '<div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No scans yet</div>'
+            'border:1px solid #D7DBE2;color:#4E5B72;margin-top:0.5rem">'
+            '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-satellite-dish" style="color:#4E5B72"></i></div>'
+            '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No scans yet</div>'
             '<div style="font-size:0.85rem">Enter your subnet above and click <b>Scan Network</b>.<br>'
             'Works on any WiFi or LAN subnet — phones, laptops, IoT devices all appear.</div>'
             '</div>',

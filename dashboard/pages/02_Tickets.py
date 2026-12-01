@@ -42,20 +42,20 @@ _TABLE_CSS = """
 .bp-critical{background:#FEE2E2;color:#DC2626}
 .bp-high{background:#FEF3C7;color:#D97706}
 .bp-medium{background:#DBEAFE;color:#2563EB}
-.bp-low{background:#F3F4F6;color:#6B7B6B}
+.bp-low{background:#F3F4F6;color:#4E5B72}
 .bs{display:inline-block;border-radius:20px;padding:2px 9px;font-size:0.72rem;font-weight:700;white-space:nowrap;line-height:1.7}
 .bs-open{background:#FEE2E2;color:#DC2626}
 .bs-in_progress{background:#FEF3C7;color:#D97706}
 .bs-resolved{background:#DCFCE7;color:#16A34A}
-.bs-closed{background:#F3F4F6;color:#6B7B6B}
+.bs-closed{background:#F3F4F6;color:#4E5B72}
 .src{display:inline-block;border-radius:10px;padding:2px 8px;font-size:0.68rem;font-weight:700;white-space:nowrap;line-height:1.7}
 .triage-staged{background:#FEF3C7;color:#92400E}
 .triage-auto{background:#DCFCE7;color:#166534}
 .sla-breached{color:#DC2626;font-weight:700;font-size:0.78rem}
 .sla-warn{color:#D97706;font-weight:700;font-size:0.78rem}
 .sla-ok{color:#9CA3AF;font-size:0.78rem}
-.tbl-sep{border:none;border-top:2px solid #407E3C;margin:4px 0 6px}
-.tbl-row-sep{border:none;border-top:1px solid #EEF2EE;margin:2px 0}
+.tbl-sep{border:none;border-top:2px solid #0F766E;margin:4px 0 6px}
+.tbl-row-sep{border:none;border-top:1px solid #ECEEF2;margin:2px 0}
 </style>
 """
 
@@ -64,7 +64,7 @@ _COL_W = [0.3, 0.55, 2.6, 1.0, 1.0, 1.5, 1.5, 0.8, 0.8, 0.95, 0.45]
 _COL_HDR = ["", "#", "Title", "Priority", "Status", "Customer", "Assignee", "Source", "SLA", "Created", ""]
 _SOURCE_MAP = {
     "email":  ("EMAIL",  "#3B82F6"),
-    "client": ("PORTAL", "#407E3C"),
+    "client": ("PORTAL", "#0F766E"),
     "alert":  ("ALERT",  "#EF4444"),
 }
 
@@ -82,7 +82,7 @@ is_admin = my_role in ("admin", "superadmin")
 
 st.markdown(
     '<h1 style="margin:0">Tickets</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Helpdesk ticket management</p>',
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Helpdesk ticket management</p>',
     unsafe_allow_html=True,
 )
 
@@ -98,7 +98,7 @@ with st.expander("+ New Ticket", expanded=False):
     with st.form("create_ticket_form", clear_on_submit=True):
         st.markdown(
             '<div style="background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;'
-            'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem">'
+            'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem">'
             + section_header("Create New Ticket", "Fill in the details below")
             + "</div>",
             unsafe_allow_html=True,
@@ -153,7 +153,7 @@ def _render_tickets(tickets_list: list, tab_key: str) -> None:
     # Filter bar
     st.markdown(
         '<div style="background:#FFF;border-radius:10px;padding:0.9rem 1.1rem;'
-        'border:1px solid #DDE8DD;margin-bottom:1rem">',
+        'border:1px solid #D7DBE2;margin-bottom:1rem">',
         unsafe_allow_html=True,
     )
     fb1, fb2, fb3 = st.columns([3, 1.5, 1.5])
@@ -209,8 +209,8 @@ def _render_tickets(tickets_list: list, tab_key: str) -> None:
     if not tickets:
         st.markdown(
             '<div style="background:#FFFFFF;border-radius:12px;padding:2.5rem 1.5rem;'
-            'border:1px solid #DDE8DD;text-align:center;margin-top:1rem">'
-            '<div style="font-size:0.95rem;font-weight:600;color:#6B7B6B">No tickets found</div>'
+            'border:1px solid #D7DBE2;text-align:center;margin-top:1rem">'
+            '<div style="font-size:0.95rem;font-weight:600;color:#4E5B72">No tickets found</div>'
             '<div style="font-size:0.82rem;color:#9CA3AF;margin-top:0.25rem">'
             'Try adjusting your filters or create a new ticket above.</div>'
             "</div>",
@@ -228,9 +228,9 @@ def _render_tickets(tickets_list: list, tab_key: str) -> None:
         label_text = f"{n} ticket{'s' if n != 1 else ''} selected"
 
         st.markdown(
-            f'<div style="background:#E8F5E8;border:1px solid #407E3C;border-radius:8px;'
+            f'<div style="background:#E6F4F2;border:1px solid #0F766E;border-radius:8px;'
             f'padding:0.45rem 1rem;margin-bottom:0.6rem;display:flex;align-items:center">'
-            f'<span style="font-weight:700;color:#2D5C29;font-size:0.85rem">{label_text}</span>'
+            f'<span style="font-weight:700;color:#0B5A54;font-size:0.85rem">{label_text}</span>'
             f"</div>",
             unsafe_allow_html=True,
         )
@@ -378,8 +378,8 @@ def _render_tickets(tickets_list: list, tab_key: str) -> None:
         with hcols[i]:
             if lbl:
                 st.markdown(
-                    f'<span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;'
-                    f'letter-spacing:0.05em;color:#4B6349">{lbl}</span>',
+                    f'<span style="font-size:0.72rem;font-weight:700;'
+                    f'letter-spacing:0.05em;color:#4E5B72">{lbl}</span>',
                     unsafe_allow_html=True,
                 )
 
@@ -407,7 +407,7 @@ def _render_tickets(tickets_list: list, tab_key: str) -> None:
             st.checkbox("", key=f"sel_{tab_key}_{tid}", label_visibility="collapsed")
         with rcols[1]:
             st.markdown(
-                f'<span style="font-size:0.8rem;color:#6B7B6B;font-weight:600">#{str(tid)[:8]}</span>',
+                f'<span style="font-size:0.8rem;color:#4E5B72;font-weight:600">#{str(tid)[:8]}</span>',
                 unsafe_allow_html=True,
             )
         with rcols[2]:
@@ -418,7 +418,7 @@ def _render_tickets(tickets_list: list, tab_key: str) -> None:
             elif triage_status == "auto_resolved":
                 triage_chip = ' <span class="src triage-auto">AI RESOLVED</span>'
             st.markdown(
-                f'<span style="font-size:0.84rem;color:#1A1A1A;font-weight:500">'
+                f'<span style="font-size:0.84rem;color:#0F1B2D;font-weight:500">'
                 f'{esc(t.get("title", "Untitled"))}</span>{triage_chip}',
                 unsafe_allow_html=True,
             )
@@ -434,12 +434,12 @@ def _render_tickets(tickets_list: list, tab_key: str) -> None:
             )
         with rcols[5]:
             st.markdown(
-                f'<span style="font-size:0.83rem;color:#1A1A1A">{esc(customer_name)}</span>',
+                f'<span style="font-size:0.83rem;color:#0F1B2D">{esc(customer_name)}</span>',
                 unsafe_allow_html=True,
             )
         with rcols[6]:
             st.markdown(
-                f'<span style="font-size:0.83rem;color:#6B7B6B">{esc(assignee_name)}</span>',
+                f'<span style="font-size:0.83rem;color:#4E5B72">{esc(assignee_name)}</span>',
                 unsafe_allow_html=True,
             )
         with rcols[7]:

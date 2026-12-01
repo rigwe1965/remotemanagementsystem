@@ -15,16 +15,16 @@ render_sidebar()
 TIER_COLORS = {
     "standard":   "#3B82F6",
     "premium":    "#F59E0B",
-    "enterprise": "#407E3C",
+    "enterprise": "#0F766E",
 }
 
 CARD = (
     "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;"
-    "border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+    "border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 )
 
 # ── Page header ────────────────────────────────────────────────────────────────
-st.markdown('<h1 style="margin:0">Customers</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Managed organizations and accounts</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Customers</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Managed organizations and accounts</p>', unsafe_allow_html=True)
 
 # ── Search + Add button row ────────────────────────────────────────────────────
 sc1, sc2 = st.columns([4, 1])
@@ -46,7 +46,7 @@ customers = data.get("items", []) if data else []
 total = data.get("total", len(customers)) if data else 0
 
 st.markdown(
-    f'<div style="font-size:0.8rem;color:#6B7B6B;margin-bottom:0.75rem">Showing <b>{len(customers)}</b> of <b>{total}</b> customers</div>',
+    f'<div style="font-size:0.8rem;color:#4E5B72;margin-bottom:0.75rem">Showing <b>{len(customers)}</b> of <b>{total}</b> customers</div>',
     unsafe_allow_html=True,
 )
 
@@ -54,9 +54,9 @@ st.markdown(
 if not customers:
     st.markdown(
         '<div style="' + CARD + ';text-align:center;padding:3rem 1.5rem">'
-        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-building" style="color:#6B7B6B"></i></div>'
-        '<div style="font-size:1rem;font-weight:600;color:#1A1A1A;margin-bottom:0.25rem">No customers found</div>'
-        '<div style="font-size:0.85rem;color:#6B7B6B">Add your first customer using the button above.</div>'
+        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-building" style="color:#4E5B72"></i></div>'
+        '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.25rem">No customers found</div>'
+        '<div style="font-size:0.85rem;color:#4E5B72">Add your first customer using the button above.</div>'
         '</div>',
         unsafe_allow_html=True,
     )
@@ -77,7 +77,7 @@ else:
             st.markdown(
                 '<div style="display:flex;align-items:center;gap:8px;margin-bottom:0.9rem">'
                 + tier_badge_html
-                + f'<span style="font-size:0.78rem;color:#6B7B6B">{online_count} online / {device_count} total</span>'
+                + f'<span style="font-size:0.78rem;color:#4E5B72">{online_count} online / {device_count} total</span>'
                 + '</div>',
                 unsafe_allow_html=True,
             )
@@ -87,11 +87,11 @@ else:
             with left_col:
                 st.markdown(
                     f'<div style="{CARD}">'
-                    f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.6rem">Contact Details</div>'
-                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#6B7B6B;min-width:52px">Email</span><span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">{esc(cust.get("email")) or "—"}</span></div>'
-                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#6B7B6B;min-width:52px">Phone</span><span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">{esc(cust.get("phone")) or "—"}</span></div>'
-                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#6B7B6B;min-width:52px">Address</span><span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">{esc(cust.get("address")) or "—"}</span></div>'
-                    f'<div style="display:flex;gap:6px"><span style="font-size:0.82rem;color:#6B7B6B;min-width:52px">Notes</span><span style="font-size:0.82rem;color:#1A1A1A">{esc(cust.get("notes")) or "—"}</span></div>'
+                    f'<div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">Contact Details</div>'
+                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#4E5B72;min-width:52px">Email</span><span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">{esc(cust.get("email")) or "—"}</span></div>'
+                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#4E5B72;min-width:52px">Phone</span><span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">{esc(cust.get("phone")) or "—"}</span></div>'
+                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#4E5B72;min-width:52px">Address</span><span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">{esc(cust.get("address")) or "—"}</span></div>'
+                    f'<div style="display:flex;gap:6px"><span style="font-size:0.82rem;color:#4E5B72;min-width:52px">Notes</span><span style="font-size:0.82rem;color:#0F1B2D">{esc(cust.get("notes")) or "—"}</span></div>'
                     f'</div>',
                     unsafe_allow_html=True,
                 )
@@ -99,18 +99,18 @@ else:
             with right_col:
                 st.markdown(
                     f'<div style="{CARD}">'
-                    f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.6rem">Account Info</div>'
+                    f'<div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">Account Info</div>'
                     + tier_badge_html
-                    + f'<div style="margin-top:0.6rem;display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#6B7B6B;min-width:80px">Created</span><span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">{fmt_datetime(cust.get("created_at",""))}</span></div>'
-                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#6B7B6B;min-width:80px">Devices</span><span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">{device_count}</span></div>'
-                    f'<div style="display:flex;gap:6px"><span style="font-size:0.82rem;color:#6B7B6B;min-width:80px">Online</span><span style="font-size:0.82rem;color:#22C55E;font-weight:600">{online_count}</span></div>'
+                    + f'<div style="margin-top:0.6rem;display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#4E5B72;min-width:80px">Created</span><span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">{fmt_datetime(cust.get("created_at",""))}</span></div>'
+                    f'<div style="display:flex;gap:6px;margin-bottom:0.4rem"><span style="font-size:0.82rem;color:#4E5B72;min-width:80px">Devices</span><span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">{device_count}</span></div>'
+                    f'<div style="display:flex;gap:6px"><span style="font-size:0.82rem;color:#4E5B72;min-width:80px">Online</span><span style="font-size:0.82rem;color:#22C55E;font-weight:600">{online_count}</span></div>'
                     f'</div>',
                     unsafe_allow_html=True,
                 )
 
             # ── Inline edit form ──
             st.markdown(
-                '<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6B7B6B;margin:0.75rem 0 0.4rem">Edit Customer</div>',
+                '<div style="font-size:0.78rem;font-weight:700;color:#4E5B72;margin:0.75rem 0 0.4rem">Edit Customer</div>',
                 unsafe_allow_html=True,
             )
             with st.form(key=f"edit_form_{cid}"):
@@ -174,7 +174,7 @@ st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
 
 with st.expander("+ Add New Customer", expanded=show_add):
     st.markdown(
-        '<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.75rem">New Customer Details</div>',
+        '<div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.75rem">New Customer Details</div>',
         unsafe_allow_html=True,
     )
     with st.form("add_customer_form"):

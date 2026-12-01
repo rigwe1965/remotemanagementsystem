@@ -32,56 +32,59 @@ def _login_css() -> str:
     import pathlib
     from utils.styles import _hex_to_rgb
     branding = st.session_state.get("_branding", {})
-    p = (branding.get("primary_color") or "#407E3C").strip()
+    p = (branding.get("primary_color") or "#0F766E").strip()
     r, g, b = _hex_to_rgb(p)
     rd, gd, bd = max(0, r - 45), max(0, g - 35), max(0, b - 18)
     rl, gl, bl = min(255, r + 15), min(255, g + 47), min(255, b + 24)
     css = f""".stApp {{
-    background: #F4F6F4 !important;
+    background: #F3F4F6 !important;
 }}
 [data-testid="stForm"] {{
     background: #FFFFFF;
-    border: 1px solid #DDE8DD !important;
+    border: 1px solid #D7DBE2 !important;
     border-radius: 16px !important;
     padding: 2.25rem 2.25rem 1.75rem !important;
     box-shadow: 0 8px 48px rgba(0,0,0,0.12) !important;
 }}
 [data-testid="stForm"] label {{
-    color: #2D5C29 !important;
+    color: #0B5A54 !important;
     font-size: 0.82rem !important;
     font-weight: 600 !important;
 }}
 [data-testid="stForm"] input {{
-    background: #F4F6F4 !important;
-    border: 1.5px solid #DDE8DD !important;
-    color: #1A1A1A !important;
+    background: #F3F4F6 !important;
+    border: 1.5px solid #D7DBE2 !important;
+    color: #0F1B2D !important;
     border-radius: 8px !important;
 }}
 [data-testid="stForm"] input:focus {{
     border-color: {p} !important;
     box-shadow: 0 0 0 3px rgba({r},{g},{b},0.18) !important;
 }}
-[data-testid="stForm"] input::placeholder {{ color: #9BA89B !important; }}
+[data-testid="stForm"] input::placeholder {{ color: #66738A !important; }}
+/* "Forgot your password?" is a quiet link under the form, not a second big button next to Sign In. */
+.st-key-forgot_pw_btn button {{ background: transparent !important; border: none !important; box-shadow: none !important; color: {p} !important; text-decoration: underline; text-underline-offset: 3px; }}
+.st-key-forgot_pw_btn button:hover {{ background: transparent !important; color: #0F1B2D !important; }}
+.st-key-forgot_pw_btn button p {{ color: inherit !important; }}
 [data-testid="stFormSubmitButton"] > button {{
-    background: linear-gradient(135deg, rgb({rd},{gd},{bd}), {p}) !important;
+    background: {p} !important;
     color: #FFFFFF !important;
     font-size: 0.95rem !important;
     font-weight: 600 !important;
     padding: 0.6rem 1rem !important;
     border-radius: 8px !important;
-    box-shadow: 0 4px 14px rgba({r},{g},{b},0.4) !important;
+    box-shadow: none !important;
     border: none !important;
     margin-top: 0.25rem;
     width: 100% !important;
 }}
 [data-testid="stFormSubmitButton"] > button:hover {{
-    background: linear-gradient(135deg, {p}, rgb({rl},{gl},{bl})) !important;
+    background: rgb({rd},{gd},{bd}) !important;
     color: #FFFFFF !important;
-    box-shadow: 0 6px 24px rgba({r},{g},{b},0.65) !important;
-    transform: translateY(-1px);
+    box-shadow: none !important;
 }}
 .brand-title {{
-    color: #1A2B1A !important;
+    color: #0F1B2D !important;
     font-size: 1.95rem !important;
     font-weight: 800 !important;
     margin: 0 !important;
@@ -166,7 +169,7 @@ def show_login():
                 st.markdown(
                     f'<div style="text-align:center;margin-bottom:2rem">'
                     f'<h1 class="brand-title">{_app_name}</h1>'
-                    f'<p style="color:#8EC88E;font-size:0.88rem;margin:6px 0 0;font-weight:500">{_tagline}</p>'
+                    f'<p style="color:#4E5B72;font-size:0.92rem;margin:6px 0 0;font-weight:500">{_tagline}</p>'
                     f'</div>',
                     unsafe_allow_html=True,
                 )
@@ -178,13 +181,13 @@ def show_login():
             <div style="text-align:center;margin-bottom:2rem">
                 <div style="display:inline-flex;align-items:center;justify-content:center;
                             width:68px;height:68px;margin-bottom:1rem;
-                            background:linear-gradient(135deg,#1A3C18,#2D5C29);
+                            background:#0B5A54;
                             border-radius:18px;font-size:2rem;
-                            box-shadow:0 8px 24px rgba(64,126,60,0.4)">
-                    <i class="fa-solid fa-desktop" style="color:#5DB85A;font-size:2rem"></i>
+                            box-shadow:0 8px 24px rgba(15,118,110,0.4)">
+                    <i class="fa-solid fa-desktop" style="color:#2DB3A6;font-size:2rem"></i>
                 </div>
                 <h1 class="brand-title">{_app_name}</h1>
-                <p style="color:#8EC88E;font-size:0.88rem;margin:6px 0 0;font-weight:500">
+                <p style="color:#4E5B72;font-size:0.92rem;margin:6px 0 0;font-weight:500">
                     {_tagline}
                 </p>
             </div>
@@ -204,7 +207,7 @@ def show_login():
 
         # Forgot password form
         if st.session_state.get("show_forgot_pw"):
-            st.markdown("<p style='color:#6B7B6B;font-size:0.85rem;margin:0.75rem 0 0.5rem'>Enter your email and we'll send a reset link (valid 1 hour).</p>", unsafe_allow_html=True)
+            st.markdown("<p style='color:#4E5B72;font-size:0.85rem;margin:0.75rem 0 0.5rem'>Enter your email and we'll send a reset link (valid 1 hour).</p>", unsafe_allow_html=True)
             with st.form("forgot_pw_form"):
                 reset_email = st.text_input("Email address", placeholder="your@email.com", key="reset_email_input")
                 sent = st.form_submit_button("Send Reset Link →", width='stretch')
@@ -220,7 +223,7 @@ def show_login():
 
         _footer_name = st.session_state.get("_branding", {}).get("app_name", "RMM System")
         st.markdown(
-            f'<div style="text-align:center;margin-top:1.25rem;color:#1E3A1E;font-size:0.75rem">'
+            f'<div style="text-align:center;margin-top:1.25rem;color:#1A2740;font-size:0.75rem">'
             f'{_footer_name} · Authorized access only</div>',
             unsafe_allow_html=True,
         )
@@ -266,13 +269,13 @@ def show_dashboard_home():
         avatar = name[0].upper()
 
         st.markdown(f"""
-        <div style="padding:1.1rem 1rem 0.9rem;border-bottom:1px solid #1A2E1A;margin-bottom:0.5rem">
+        <div style="padding:1.1rem 1rem 0.9rem;border-bottom:1px solid #26324B;margin-bottom:0.5rem">
             <div style="display:flex;align-items:center;gap:10px">
                 <div style="width:38px;height:38px;border-radius:50%;flex-shrink:0;
-                            background:linear-gradient(135deg,#2D5C29,#5DB85A);
+                            background:#0F766E;
                             display:flex;align-items:center;justify-content:center;
                             color:#FFF;font-weight:700;font-size:0.9rem;
-                            box-shadow:0 2px 8px rgba(64,126,60,0.4)">{avatar}</div>
+                            box-shadow:0 2px 8px rgba(15,118,110,0.4)">{avatar}</div>
                 <div style="min-width:0">
                     <div style="color:#FFFFFF;font-weight:600;font-size:0.86rem;
                                 white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
@@ -288,13 +291,13 @@ def show_dashboard_home():
         def nav_section(label: str, first: bool = False):
             divider = (
                 "" if first else
-                '<div style="border-top:1px solid #1E3320;margin:0.35rem 0.5rem 0"></div>'
+                '<div style="border-top:1px solid #1A2740;margin:0.35rem 0.5rem 0"></div>'
             )
             st.markdown(
                 f'{divider}'
                 f'<div style="display:flex;align-items:center;gap:7px;padding:0.75rem 0.75rem 0.2rem">'
-                f'<div style="width:3px;height:13px;background:#407E3C;border-radius:2px;flex-shrink:0"></div>'
-                f'<span style="color:#7EC87E;font-size:0.68rem;font-weight:700;letter-spacing:0.1em">{label}</span>'
+                f'<div style="width:3px;height:13px;background:#0F766E;border-radius:2px;flex-shrink:0"></div>'
+                f'<span style="color:#7FC7BF;font-size:0.75rem;font-weight:650">{label}</span>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
@@ -306,28 +309,28 @@ def show_dashboard_home():
                 st.switch_page("pages/10_Admin.py")
             st.markdown("<div style='height:0.25rem'></div>", unsafe_allow_html=True)
 
-        nav_section("MONITORING", first=True)
+        nav_section("Monitoring", first=True)
         st.page_link("pages/01_Dashboard.py",         label="Overview",          icon=":material/bar_chart:")
         st.page_link("pages/04_Devices.py",           label="Devices",           icon=":material/computer:")
         st.page_link("pages/05_Alerts.py",            label="Alerts",            icon=":material/notifications:")
 
-        nav_section("MANAGEMENT")
+        nav_section("Management")
         st.page_link("pages/02_Tickets.py",           label="Tickets",           icon=":material/confirmation_number:")
         st.page_link("pages/03_Customers.py",         label="Customers",         icon=":material/groups:")
         st.page_link("pages/11_Automation.py",        label="Automation",        icon=":material/smart_toy:")
 
-        nav_section("PATCHING")
+        nav_section("Patching")
         st.page_link("pages/12_OS_Patches.py",        label="OS Patches",        icon=":material/system_update:")
         st.page_link("pages/13_Software_Patches.py",  label="Software Patches",  icon=":material/inventory_2:")
 
-        nav_section("TOOLS")
+        nav_section("Tools")
         st.page_link("pages/16_Scripts.py",           label="Scripts",           icon=":material/code:")
         st.page_link("pages/14_Disk_Management.py",   label="Disk Management",   icon=":material/storage:")
         st.page_link("pages/15_Maintenance.py",       label="Maintenance",       icon=":material/build:")
         st.page_link("pages/07_Network_Discovery.py", label="Network Discovery", icon=":material/wifi_find:")
 
         if role in ("admin", "superadmin", "technician"):
-            nav_section("BUSINESS")
+            nav_section("Business")
             st.page_link("pages/08_Reports.py",       label="Reports",           icon=":material/bar_chart:")
             st.page_link("pages/09_Billing.py",       label="Billing",           icon=":material/payments:")
 
@@ -338,7 +341,7 @@ def show_dashboard_home():
     # Main
     st.markdown("""
     <h1 style="margin:0">RMM Dashboard</h1>
-    <p style="color:#6B7B6B;margin:2px 0 0;font-size:0.88rem">System overview — live data</p>
+    <p style="color:#4E5B72;margin:2px 0 0;font-size:0.88rem">System overview — live data</p>
     """, unsafe_allow_html=True)
     st.divider()
 
@@ -379,8 +382,8 @@ def show_dashboard_home():
         st.markdown(stat_card("Open Tickets", t["open"], icon="<i class='fa-solid fa-clipboard-list'></i>"), unsafe_allow_html=True)
 
     st.markdown("""
-    <div style="margin-top:1.5rem;padding:0.9rem 1.1rem;background:#F0F7F0;
-                border-radius:10px;border:1px solid #DDE8DD;color:#2D5C29;font-size:0.87rem">
+    <div style="margin-top:1.5rem;padding:0.9rem 1.1rem;background:#EEF6F5;
+                border-radius:10px;border:1px solid #D7DBE2;color:#0B5A54;font-size:0.87rem">
         <i class="fa-solid fa-thumbtack"></i>&nbsp;Use the sidebar to navigate. Go to <b>Overview</b> for live charts and device health.
     </div>
     """, unsafe_allow_html=True)
@@ -397,13 +400,13 @@ def show_mfa_step():
         <div style="text-align:center;margin-bottom:2rem">
             <div style="display:inline-flex;align-items:center;justify-content:center;
                         width:68px;height:68px;margin-bottom:1rem;
-                        background:linear-gradient(135deg,#1A3C18,#2D5C29);
+                        background:#0B5A54;
                         border-radius:18px;font-size:2rem;
-                        box-shadow:0 8px 24px rgba(64,126,60,0.4)">
-                <i class="fa-solid fa-shield-halved" style="color:#5DB85A;font-size:2rem"></i>
+                        box-shadow:0 8px 24px rgba(15,118,110,0.4)">
+                <i class="fa-solid fa-shield-halved" style="color:#2DB3A6;font-size:2rem"></i>
             </div>
             <h1 class="brand-title">Two-Factor Auth</h1>
-            <p style="color:#8EC88E;font-size:0.88rem;margin:6px 0 0;font-weight:500">
+            <p style="color:#4E5B72;font-size:0.92rem;margin:6px 0 0;font-weight:500">
                 Enter the 6-digit code from your authenticator app.
             </p>
         </div>
@@ -447,13 +450,13 @@ def show_force_change_password():
         <div style="text-align:center;margin-bottom:2rem">
             <div style="display:inline-flex;align-items:center;justify-content:center;
                         width:68px;height:68px;margin-bottom:1rem;
-                        background:linear-gradient(135deg,#1A3C18,#2D5C29);
+                        background:#0B5A54;
                         border-radius:18px;font-size:2rem;
-                        box-shadow:0 8px 24px rgba(64,126,60,0.4)">
-                <i class="fa-solid fa-key" style="color:#5DB85A;font-size:2rem"></i>
+                        box-shadow:0 8px 24px rgba(15,118,110,0.4)">
+                <i class="fa-solid fa-key" style="color:#2DB3A6;font-size:2rem"></i>
             </div>
             <h1 class="brand-title">Set New Password</h1>
-            <p style="color:#8EC88E;font-size:0.88rem;margin:6px 0 0;font-weight:500">
+            <p style="color:#4E5B72;font-size:0.92rem;margin:6px 0 0;font-weight:500">
                 You must change your password before continuing.
             </p>
         </div>
@@ -503,13 +506,13 @@ def show_reset_password_form(reset_token: str):
         <div style="text-align:center;margin-bottom:2rem">
             <div style="display:inline-flex;align-items:center;justify-content:center;
                         width:68px;height:68px;margin-bottom:1rem;
-                        background:linear-gradient(135deg,#1A3C18,#2D5C29);
+                        background:#0B5A54;
                         border-radius:18px;font-size:2rem;
-                        box-shadow:0 8px 24px rgba(64,126,60,0.4)">
-                <i class="fa-solid fa-key" style="color:#5DB85A;font-size:2rem"></i>
+                        box-shadow:0 8px 24px rgba(15,118,110,0.4)">
+                <i class="fa-solid fa-key" style="color:#2DB3A6;font-size:2rem"></i>
             </div>
             <h1 class="brand-title">Reset Password</h1>
-            <p style="color:#8EC88E;font-size:0.88rem;margin:6px 0 0;font-weight:500">
+            <p style="color:#4E5B72;font-size:0.92rem;margin:6px 0 0;font-weight:500">
                 Enter a new password for your account.
             </p>
         </div>

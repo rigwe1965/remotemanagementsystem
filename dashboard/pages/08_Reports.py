@@ -15,7 +15,7 @@ inject_css()
 client = require_auth()
 render_sidebar()
 
-st.markdown('<h1 style="margin:0">Reports</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Generate and download system reports</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Reports</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Generate and download system reports</p>', unsafe_allow_html=True)
 
 # ── Load customers for selector ───────────────────────────────────────────────
 from utils.cached_calls import cached_list_customers
@@ -48,12 +48,12 @@ with tab_gen:
     with form_col:
         st.markdown(
             '<div style="background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;'
-            'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem">',
+            'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem">',
             unsafe_allow_html=True
         )
 
         with st.form("generate_report_form"):
-            st.markdown('<div style="font-size:0.9rem;font-weight:700;color:#1A2B1A;margin-bottom:0.75rem">Report Parameters</div>', unsafe_allow_html=True)
+            st.markdown('<div style="font-size:0.9rem;font-weight:700;color:#0F1B2D;margin-bottom:0.75rem">Report Parameters</div>', unsafe_allow_html=True)
 
             template_label = st.selectbox("Report Type", list(TEMPLATE_TYPES.keys()))
             customer_label = st.selectbox("Customer", cust_names)
@@ -91,9 +91,9 @@ with tab_gen:
     with info_col:
         st.markdown(
             '<div style="background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;'
-            'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05)">'
-            '<div style="font-size:0.85rem;font-weight:700;color:#1A2B1A;margin-bottom:0.6rem">Available Report Types</div>'
-            '<div style="font-size:0.82rem;color:#4A5A4A;line-height:1.8">'
+            'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05)">'
+            '<div style="font-size:0.85rem;font-weight:700;color:#0F1B2D;margin-bottom:0.6rem">Available Report Types</div>'
+            '<div style="font-size:0.82rem;color:#3A475C;line-height:1.8">'
             '<b>Device Health Summary</b> — CPU, RAM, disk usage per device<br>'
             '<b>Patch Compliance</b> — Pending and applied patches per device<br>'
             '<b>Alert Summary</b> — Triggered alerts by severity and status<br>'
@@ -119,15 +119,15 @@ with tab_hist:
     if not reports:
         st.markdown(
             '<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;'
-            'border:1px solid #DDE8DD;color:#6B7B6B">'
-            '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-file" style="color:#6B7B6B"></i></div>'
-            '<div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No reports yet</div>'
+            'border:1px solid #D7DBE2;color:#4E5B72">'
+            '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-file" style="color:#4E5B72"></i></div>'
+            '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No reports yet</div>'
             '<div style="font-size:0.85rem">Generate your first report from the Generate tab.</div>'
             '</div>',
             unsafe_allow_html=True
         )
     else:
-        st.markdown(f'<div style="font-size:0.78rem;color:#6B7B6B;margin-bottom:0.6rem">{len(reports)} report{"s" if len(reports) != 1 else ""} in history</div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="font-size:0.78rem;color:#4E5B72;margin-bottom:0.6rem">{len(reports)} report{"s" if len(reports) != 1 else ""} in history</div>', unsafe_allow_html=True)
 
         # Reverse so newest first
         for rpt in reversed(reports):
@@ -144,14 +144,14 @@ with tab_hist:
             with row_l:
                 st.markdown(
                     f'<div style="background:#FFFFFF;border-radius:10px;padding:0.9rem 1.2rem;'
-                    f'border:1px solid #DDE8DD;box-shadow:0 1px 4px rgba(0,0,0,0.04)">'
+                    f'border:1px solid #D7DBE2;box-shadow:0 1px 4px rgba(0,0,0,0.04)">'
                     f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">'
-                    f'<span style="font-weight:600;color:#1A1A1A;font-size:0.9rem">{esc(r_name)}</span>'
+                    f'<span style="font-weight:600;color:#0F1B2D;font-size:0.9rem">{esc(r_name)}</span>'
                     f'{badge(r_type, BRAND["primary"])}'
                     f'</div>'
-                    f'<div style="font-size:0.78rem;color:#6B7B6B">'
-                    f'Customer: <b style="color:#4A5A4A">{esc(cust_name)}</b>'
-                    f' &nbsp;·&nbsp; Generated: <b style="color:#4A5A4A">{r_gen_at}</b>'
+                    f'<div style="font-size:0.78rem;color:#4E5B72">'
+                    f'Customer: <b style="color:#3A475C">{esc(cust_name)}</b>'
+                    f' &nbsp;·&nbsp; Generated: <b style="color:#3A475C">{r_gen_at}</b>'
                     f'</div></div>',
                     unsafe_allow_html=True
                 )

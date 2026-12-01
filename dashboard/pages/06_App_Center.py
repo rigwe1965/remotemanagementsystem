@@ -14,7 +14,7 @@ inject_css()
 client = require_auth()
 render_sidebar()
 
-st.markdown('<h1 style="margin:0">App Center</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Installed software across all devices</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">App Center</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Installed software across all devices</p>', unsafe_allow_html=True)
 
 # ── Load devices ──────────────────────────────────────────────────────────────
 with st.spinner("Loading devices..."):
@@ -26,7 +26,7 @@ if err:
 devices = data.get("items", [])
 
 if not devices:
-    st.markdown('<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;border:1px solid #DDE8DD;color:#6B7B6B"><div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-box" style="color:#6B7B6B"></i></div><div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No devices registered</div><div style="font-size:0.85rem">Deploy the agent to register endpoints.</div></div>', unsafe_allow_html=True)
+    st.markdown('<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;border:1px solid #D7DBE2;color:#4E5B72"><div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-box" style="color:#4E5B72"></i></div><div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No devices registered</div><div style="font-size:0.85rem">Deploy the agent to register endpoints.</div></div>', unsafe_allow_html=True)
     st.stop()
 
 # ── Toolbar ───────────────────────────────────────────────────────────────────
@@ -67,9 +67,9 @@ if selected_device:
     if not sw_list:
         st.markdown(
             '<div style="text-align:center;padding:2.5rem;background:#FFFFFF;border-radius:12px;'
-            'border:1px solid #DDE8DD;color:#6B7B6B;margin-top:0.75rem">'
-            '<div style="font-size:2rem;margin-bottom:0.5rem"><i class="fa-solid fa-magnifying-glass" style="color:#6B7B6B"></i></div>'
-            '<div style="font-size:0.95rem;font-weight:600;color:#1A2B1A;margin-bottom:0.3rem">No software found</div>'
+            'border:1px solid #D7DBE2;color:#4E5B72;margin-top:0.75rem">'
+            '<div style="font-size:2rem;margin-bottom:0.5rem"><i class="fa-solid fa-magnifying-glass" style="color:#4E5B72"></i></div>'
+            '<div style="font-size:0.95rem;font-weight:600;color:#0F1B2D;margin-bottom:0.3rem">No software found</div>'
             '<div style="font-size:0.82rem">Try a different search term or select another device.</div>'
             '</div>',
             unsafe_allow_html=True
@@ -78,9 +78,9 @@ if selected_device:
         # ── Table header ──────────────────────────────────────────────────────
         st.markdown(
             '<div style="display:grid;grid-template-columns:2.5fr 1.2fr 1.8fr 1fr 1.2fr;gap:8px;'
-            'padding:0.45rem 1rem;background:#F4F6F4;border-radius:8px 8px 0 0;'
-            'border:1px solid #DDE8DD;border-bottom:none;'
-            'font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B">'
+            'padding:0.45rem 1rem;background:#F3F4F6;border-radius:8px 8px 0 0;'
+            'border:1px solid #D7DBE2;border-bottom:none;'
+            'font-size:0.72rem;font-weight:700;color:#4E5B72">'
             '<div>Name</div><div>Version</div><div>Publisher</div><div>Source</div><div>Last Seen</div></div>',
             unsafe_allow_html=True
         )
@@ -95,9 +95,9 @@ if selected_device:
         }
 
         # ── Table rows ────────────────────────────────────────────────────────
-        rows_html = '<div style="border:1px solid #DDE8DD;border-radius:0 0 8px 8px;overflow:hidden">'
+        rows_html = '<div style="border:1px solid #D7DBE2;border-radius:0 0 8px 8px;overflow:hidden">'
         for i, sw in enumerate(sw_list):
-            bg = "#FFFFFF" if i % 2 == 0 else "#FAFCFA"
+            bg = "#FFFFFF" if i % 2 == 0 else "#F7F8FA"
             src_raw = sw.get("source") or "unknown"
             src_color = SOURCE_COLORS.get(src_raw.lower(), BRAND["muted"])
             src_badge = badge(src_raw, src_color)
@@ -107,20 +107,20 @@ if selected_device:
             publisher = esc(sw.get("publisher")) or "—"
             rows_html += (
                 f'<div style="display:grid;grid-template-columns:2.5fr 1.2fr 1.8fr 1fr 1.2fr;gap:8px;'
-                f'padding:0.5rem 1rem;background:{bg};border-bottom:1px solid #EEF2EE;'
+                f'padding:0.5rem 1rem;background:{bg};border-bottom:1px solid #ECEEF2;'
                 f'font-size:0.83rem;align-items:center">'
-                f'<div style="font-weight:500;color:#1A1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{name}</div>'
-                f'<div style="color:#6B7B6B;font-family:monospace;font-size:0.79rem">{version}</div>'
-                f'<div style="color:#4A5A4A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{publisher}</div>'
+                f'<div style="font-weight:500;color:#0F1B2D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{name}</div>'
+                f'<div style="color:#4E5B72;font-family:monospace;font-size:0.79rem">{version}</div>'
+                f'<div style="color:#3A475C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{publisher}</div>'
                 f'<div>{src_badge}</div>'
-                f'<div style="color:#6B7B6B;font-size:0.78rem">{last_seen}</div>'
+                f'<div style="color:#4E5B72;font-size:0.78rem">{last_seen}</div>'
                 f'</div>'
             )
         rows_html += '</div>'
         st.markdown(rows_html, unsafe_allow_html=True)
 
         st.markdown(
-            f'<div style="font-size:0.78rem;color:#6B7B6B;margin-top:0.5rem;padding:0 0.25rem">'
+            f'<div style="font-size:0.78rem;color:#4E5B72;margin-top:0.5rem;padding:0 0.25rem">'
             f'Showing {len(sw_list)} package{"s" if len(sw_list) != 1 else ""} on <b>{esc(chosen_hostname)}</b>'
             f'</div>',
             unsafe_allow_html=True

@@ -97,13 +97,13 @@ def public_branding():
         return jsonify({
             "app_name":      "RMM System",
             "tagline":       "Remote Monitoring & Management",
-            "primary_color": "#407E3C",
+            "primary_color": "#0F766E",
             "logo_data":     None,
         }), 200
     return jsonify({
         "app_name":      settings.app_name or "RMM System",
         "tagline":       settings.tagline or "Remote Monitoring & Management",
-        "primary_color": settings.primary_color or "#407E3C",
+        "primary_color": settings.primary_color or "#0F766E",
         "logo_data":     settings.logo_data,
     }), 200
 

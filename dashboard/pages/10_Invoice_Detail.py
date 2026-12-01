@@ -181,38 +181,38 @@ if logo_data:
 # Build company block
 company_html = ""
 if company_name:
-    company_html += f'<div style="font-size:1.05rem;font-weight:700;color:#1A2B1A;line-height:1.3">{company_name}</div>'
+    company_html += f'<div style="font-size:1.05rem;font-weight:700;color:#0F1B2D;line-height:1.3">{company_name}</div>'
 addr_parts = [p for p in [company_address, company_email, company_phone] if p]
 if addr_parts:
     for part in addr_parts:
-        company_html += f'<div style="font-size:0.8rem;color:#6B7B6B;line-height:1.5">{part}</div>'
+        company_html += f'<div style="font-size:0.8rem;color:#4E5B72;line-height:1.5">{part}</div>'
 
 # Build customer block
-bill_to_html = f'<div style="font-size:1rem;font-weight:700;color:#1A2B1A;margin-bottom:4px">{cust_name}</div>'
+bill_to_html = f'<div style="font-size:1rem;font-weight:700;color:#0F1B2D;margin-bottom:4px">{cust_name}</div>'
 bill_detail_parts = [p for p in [cust_address, cust_email, cust_phone] if p]
 for part in bill_detail_parts:
-    bill_to_html += f'<div style="font-size:0.82rem;color:#4A5A4A;line-height:1.5">{part}</div>'
+    bill_to_html += f'<div style="font-size:0.82rem;color:#3A475C;line-height:1.5">{part}</div>'
 
 # Build line items rows
 line_rows_html = ""
 if line_items:
     for i, item in enumerate(line_items):
-        bg = "#FAFCFA" if i % 2 == 0 else "#FFFFFF"
+        bg = "#F7F8FA" if i % 2 == 0 else "#FFFFFF"
         desc = esc(item.get("description", "Service"))
         qty  = item.get("quantity") or inv.get("device_count") or 1
         rate = item.get("rate") or inv.get("per_device_rate") or 0
         amount = item.get("amount") or 0
         line_rows_html += f'''
         <tr style="background:{bg}">
-          <td style="padding:10px 14px;font-size:0.85rem;color:#1A1A1A">{desc}</td>
-          <td style="padding:10px 14px;font-size:0.85rem;color:#4A5A4A;text-align:center">{qty}</td>
-          <td style="padding:10px 14px;font-size:0.85rem;color:#4A5A4A;text-align:right;font-family:monospace">{_fmt_money(rate)}</td>
-          <td style="padding:10px 14px;font-size:0.85rem;color:#1A1A1A;font-weight:600;text-align:right;font-family:monospace">{_fmt_money(amount)}</td>
+          <td style="padding:10px 14px;font-size:0.85rem;color:#0F1B2D">{desc}</td>
+          <td style="padding:10px 14px;font-size:0.85rem;color:#3A475C;text-align:center">{qty}</td>
+          <td style="padding:10px 14px;font-size:0.85rem;color:#3A475C;text-align:right;font-family:monospace">{_fmt_money(rate)}</td>
+          <td style="padding:10px 14px;font-size:0.85rem;color:#0F1B2D;font-weight:600;text-align:right;font-family:monospace">{_fmt_money(amount)}</td>
         </tr>'''
 else:
     line_rows_html = f'''
-    <tr style="background:#FAFCFA">
-      <td style="padding:10px 14px;font-size:0.85rem;color:#1A1A1A">Managed Devices — Service Period</td>
+    <tr style="background:#F7F8FA">
+      <td style="padding:10px 14px;font-size:0.85rem;color:#0F1B2D">Managed Devices — Service Period</td>
       <td style="padding:10px 14px;font-size:0.85rem;text-align:center">{inv.get("device_count") or "—"}</td>
       <td style="padding:10px 14px;font-size:0.85rem;text-align:right;font-family:monospace">{_fmt_money(inv.get("per_device_rate") or 0)}</td>
       <td style="padding:10px 14px;font-size:0.85rem;font-weight:600;text-align:right;font-family:monospace">{_fmt_money(subtotal)}</td>
@@ -224,8 +224,8 @@ if bank_details:
     bank_lines = esc(bank_details).replace("\n", "<br>")
     bank_html = f'''
     <div style="margin-bottom:16px">
-      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;margin-bottom:6px">Payment Details</div>
-      <div style="font-size:0.82rem;color:#4A5A4A;line-height:1.6">{bank_lines}</div>
+      <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:6px">Payment Details</div>
+      <div style="font-size:0.82rem;color:#3A475C;line-height:1.6">{bank_lines}</div>
     </div>'''
 
 notes_html = ""
@@ -233,15 +233,15 @@ if notes:
     notes_lines = esc(notes).replace("\n", "<br>")
     notes_html = f'''
     <div style="margin-bottom:16px">
-      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;margin-bottom:6px">Notes</div>
-      <div style="font-size:0.82rem;color:#4A5A4A;line-height:1.6">{notes_lines}</div>
+      <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:6px">Notes</div>
+      <div style="font-size:0.82rem;color:#3A475C;line-height:1.6">{notes_lines}</div>
     </div>'''
 
 status_badge_html = f'<span style="background:{status_color}22;color:{status_color};border:1px solid {status_color}44;padding:3px 10px;border-radius:5px;font-size:0.72rem;font-weight:700;letter-spacing:0.05em">{status_raw.upper()}</span>'
 
 invoice_html = f"""
 <div style="max-width:820px;margin:0 auto;background:#FFFFFF;border-radius:14px;
-     border:1px solid #DDE8DD;box-shadow:0 4px 24px rgba(0,0,0,0.07);
+     border:1px solid #D7DBE2;box-shadow:0 4px 24px rgba(0,0,0,0.07);
      padding:40px 48px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
 
   <!-- HEADER -->
@@ -251,33 +251,33 @@ invoice_html = f"""
       {company_html}
     </div>
     <div style="text-align:right">
-      <div style="font-size:2rem;font-weight:800;color:#407E3C;letter-spacing:-0.02em;line-height:1">INVOICE</div>
-      <div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-top:4px">#{inv_num}</div>
+      <div style="font-size:2rem;font-weight:800;color:#0F766E;letter-spacing:-0.02em;line-height:1">INVOICE</div>
+      <div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-top:4px">#{inv_num}</div>
       <div style="margin-top:12px">{status_badge_html}</div>
       <div style="margin-top:14px;display:grid;grid-template-columns:auto auto;gap:2px 16px;text-align:right">
-        <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:#9CA3AF">Issue Date</div>
-        <div style="font-size:0.82rem;font-weight:600;color:#1A1A1A">{issue_date}</div>
-        <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:#9CA3AF">Due Date</div>
+        <div style="font-size:0.7rem;color:#9CA3AF">Issue Date</div>
+        <div style="font-size:0.82rem;font-weight:600;color:#0F1B2D">{issue_date}</div>
+        <div style="font-size:0.7rem;color:#9CA3AF">Due Date</div>
         <div style="font-size:0.82rem;font-weight:600;color:#EF4444">{due_date}</div>
       </div>
     </div>
   </div>
 
   <!-- DIVIDER -->
-  <div style="border-top:2px solid #407E3C;margin-bottom:28px"></div>
+  <div style="border-top:2px solid #0F766E;margin-bottom:28px"></div>
 
   <!-- BILL TO + PERIOD -->
   <div style="display:flex;justify-content:space-between;margin-bottom:32px">
     <div>
-      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#9CA3AF;margin-bottom:8px">Bill To</div>
+      <div style="font-size:0.7rem;font-weight:700;color:#9CA3AF;margin-bottom:8px">Bill To</div>
       {bill_to_html}
     </div>
     <div style="text-align:right">
-      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#9CA3AF;margin-bottom:8px">Service Period</div>
-      <div style="font-size:0.9rem;font-weight:600;color:#1A1A1A">{period_start} – {period_end}</div>
+      <div style="font-size:0.7rem;font-weight:700;color:#9CA3AF;margin-bottom:8px">Service Period</div>
+      <div style="font-size:0.9rem;font-weight:600;color:#0F1B2D">{period_start} – {period_end}</div>
       <div style="margin-top:10px">
-        <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#9CA3AF;margin-bottom:4px">Payment Terms</div>
-        <div style="font-size:0.82rem;color:#4A5A4A">{payment_terms}</div>
+        <div style="font-size:0.7rem;font-weight:700;color:#9CA3AF;margin-bottom:4px">Payment Terms</div>
+        <div style="font-size:0.82rem;color:#3A475C">{payment_terms}</div>
       </div>
     </div>
   </div>
@@ -285,11 +285,11 @@ invoice_html = f"""
   <!-- LINE ITEMS TABLE -->
   <table style="width:100%;border-collapse:collapse;margin-bottom:20px">
     <thead>
-      <tr style="background:#407E3C">
-        <th style="padding:10px 14px;text-align:left;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#FFFFFF">Description</th>
-        <th style="padding:10px 14px;text-align:center;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#FFFFFF;width:60px">Qty</th>
-        <th style="padding:10px 14px;text-align:right;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#FFFFFF;width:110px">Unit Rate</th>
-        <th style="padding:10px 14px;text-align:right;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#FFFFFF;width:110px">Amount</th>
+      <tr style="background:#0F766E">
+        <th style="padding:10px 14px;text-align:left;font-size:0.72rem;font-weight:700;color:#FFFFFF">Description</th>
+        <th style="padding:10px 14px;text-align:center;font-size:0.72rem;font-weight:700;color:#FFFFFF;width:60px">Qty</th>
+        <th style="padding:10px 14px;text-align:right;font-size:0.72rem;font-weight:700;color:#FFFFFF;width:110px">Unit Rate</th>
+        <th style="padding:10px 14px;text-align:right;font-size:0.72rem;font-weight:700;color:#FFFFFF;width:110px">Amount</th>
       </tr>
     </thead>
     <tbody>
@@ -300,15 +300,15 @@ invoice_html = f"""
   <!-- TOTALS -->
   <div style="display:flex;justify-content:flex-end;margin-bottom:32px">
     <div style="min-width:260px">
-      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EEF2EE">
-        <span style="font-size:0.85rem;color:#6B7B6B">Subtotal</span>
-        <span style="font-size:0.85rem;color:#1A1A1A;font-family:monospace">{_fmt_money(subtotal)}</span>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ECEEF2">
+        <span style="font-size:0.85rem;color:#4E5B72">Subtotal</span>
+        <span style="font-size:0.85rem;color:#0F1B2D;font-family:monospace">{_fmt_money(subtotal)}</span>
       </div>
-      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EEF2EE">
-        <span style="font-size:0.85rem;color:#6B7B6B">Tax ({tax_rate_pct:.1f}%)</span>
-        <span style="font-size:0.85rem;color:#1A1A1A;font-family:monospace">{_fmt_money(tax)}</span>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ECEEF2">
+        <span style="font-size:0.85rem;color:#4E5B72">Tax ({tax_rate_pct:.1f}%)</span>
+        <span style="font-size:0.85rem;color:#0F1B2D;font-family:monospace">{_fmt_money(tax)}</span>
       </div>
-      <div style="display:flex;justify-content:space-between;padding:12px 14px;background:#407E3C;border-radius:8px;margin-top:8px">
+      <div style="display:flex;justify-content:space-between;padding:12px 14px;background:#0F766E;border-radius:8px;margin-top:8px">
         <span style="font-size:0.95rem;font-weight:700;color:#FFFFFF">Total Due</span>
         <span style="font-size:0.95rem;font-weight:800;color:#FFFFFF;font-family:monospace">{_fmt_money(total)}</span>
       </div>
@@ -316,14 +316,14 @@ invoice_html = f"""
   </div>
 
   <!-- FOOTER -->
-  <div style="border-top:1px solid #DDE8DD;padding-top:24px">
+  <div style="border-top:1px solid #D7DBE2;padding-top:24px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div style="flex:1">
         {bank_html}
         {notes_html}
       </div>
       <div style="text-align:right;flex-shrink:0;margin-left:32px">
-        <div style="font-size:0.9rem;font-style:italic;color:#407E3C;margin-bottom:6px">{footer_notes}</div>
+        <div style="font-size:0.9rem;font-style:italic;color:#0F766E;margin-bottom:6px">{footer_notes}</div>
         {'<div style="font-size:0.78rem;color:#9CA3AF">' + company_email + '</div>' if company_email else ''}
       </div>
     </div>

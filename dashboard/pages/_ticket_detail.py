@@ -31,7 +31,7 @@ def _sla_badge(ticket: dict) -> str:
             return f'<span style="background:#D97706;color:#fff;font-size:0.72rem;font-weight:600;padding:2px 8px;border-radius:999px">Due {int(hours_left)}h</span>'
         else:
             days = int(hours_left / 24)
-            return f'<span style="background:#6B7B6B;color:#fff;font-size:0.72rem;font-weight:600;padding:2px 8px;border-radius:999px">Due {days}d</span>'
+            return f'<span style="background:#4E5B72;color:#fff;font-size:0.72rem;font-weight:600;padding:2px 8px;border-radius:999px">Due {days}d</span>'
     except Exception:
         return ""
 
@@ -45,7 +45,7 @@ STATUS_BADGE_COLORS = {
 
 SOURCE_MAP = {
     "email":  ("EMAIL",  "#3B82F6"),
-    "client": ("PORTAL", "#407E3C"),
+    "client": ("PORTAL", "#0F766E"),
     "alert":  ("ALERT",  "#EF4444"),
 }
 
@@ -79,8 +79,8 @@ if err or not ticket:
 
 priority_val  = ticket.get("priority", "medium")
 status_val    = ticket.get("status", "open")
-p_color       = PRIORITY_COLORS.get(priority_val, "#6B7B6B")
-s_color       = STATUS_BADGE_COLORS.get(status_val, "#6B7B6B")
+p_color       = PRIORITY_COLORS.get(priority_val, "#4E5B72")
+s_color       = STATUS_BADGE_COLORS.get(status_val, "#4E5B72")
 source_val    = ticket.get("source", "manual")
 src_label, src_color = SOURCE_MAP.get(source_val, ("MANUAL", "#8492A6"))
 customer_name = (
@@ -114,7 +114,7 @@ if updated != created:
 
 st.markdown(
     f'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:0.5rem">{badge_row}</div>'
-    f'<div style="font-size:0.83rem;color:#6B7B6B;margin-bottom:1rem">'
+    f'<div style="font-size:0.83rem;color:#4E5B72;margin-bottom:1rem">'
     + " &nbsp;·&nbsp; ".join(meta_parts)
     + "</div>",
     unsafe_allow_html=True,
@@ -123,9 +123,9 @@ st.markdown(
 # ── Description ───────────────────────────────────────────────────────────────
 desc_text = esc(ticket.get("description") or "No description provided.").replace("\n", "<br>")
 st.markdown(
-    '<div style="background:#F4F6F4;border-radius:8px;padding:0.85rem 1.1rem;'
-    'border:1px solid #DDE8DD;margin-bottom:1.25rem;font-size:0.88rem;color:#1A1A1A;'
-    'border-left:4px solid #407E3C">'
+    '<div style="background:#F3F4F6;border-radius:8px;padding:0.85rem 1.1rem;'
+    'border:1px solid #D7DBE2;margin-bottom:1.25rem;font-size:0.88rem;color:#0F1B2D;'
+    'border-left:4px solid #0F766E">'
     + desc_text
     + "</div>",
     unsafe_allow_html=True,
@@ -236,8 +236,8 @@ with tab_assign:
     else:
         if assigned_to_me:
             st.markdown(
-                '<div style="background:#E8F5E8;border:1px solid #407E3C;border-radius:6px;'
-                'padding:0.4rem 0.75rem;font-size:0.82rem;color:#407E3C;font-weight:600;'
+                '<div style="background:#E6F4F2;border:1px solid #0F766E;border-radius:6px;'
+                'padding:0.4rem 0.75rem;font-size:0.82rem;color:#0F766E;font-weight:600;'
                 'margin-bottom:0.75rem">✓ Assigned to you</div>',
                 unsafe_allow_html=True,
             )
@@ -251,7 +251,7 @@ with tab_assign:
                     st.rerun()
 
         st.markdown(
-            '<div style="font-size:0.78rem;color:#6B7B6B;margin-top:1rem;margin-bottom:0.3rem">'
+            '<div style="font-size:0.78rem;color:#4E5B72;margin-top:1rem;margin-bottom:0.3rem">'
             "Forward to</div>",
             unsafe_allow_html=True,
         )
@@ -276,14 +276,14 @@ with tab_comments:
 
     if comments:
         st.markdown(
-            '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-            'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.5rem">Thread</div>',
+            '<div style="font-size:0.75rem;font-weight:700;'
+            'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.5rem">Thread</div>',
             unsafe_allow_html=True,
         )
         for c in comments:
             c_time = fmt_datetime(c.get("created_at", ""))
             is_internal = c.get("is_internal", False)
-            border_color = "#D97706" if is_internal else "#407E3C"
+            border_color = "#D97706" if is_internal else "#0F766E"
             tag = (
                 '<span style="background:#FEF3C7;color:#D97706;font-size:0.65rem;'
                 'font-weight:700;padding:1px 6px;border-radius:10px;margin-left:6px">INTERNAL</span>'
@@ -292,11 +292,11 @@ with tab_comments:
             author = c.get("author_name") or c.get("author_email") or "Staff"
             body_html = esc(c.get("body") or "").replace("\n", "<br>")
             st.markdown(
-                f'<div style="background:#F9FBF9;border-left:3px solid {border_color};'
+                f'<div style="background:#F8F9FB;border-left:3px solid {border_color};'
                 f'padding:0.55rem 0.85rem;border-radius:0 6px 6px 0;margin-bottom:0.5rem">'
-                f'<div style="font-size:0.78rem;color:#6B7B6B;margin-bottom:3px">'
-                f'<b style="color:#1A1A1A">{esc(author)}</b>{tag} &nbsp;·&nbsp; {c_time}</div>'
-                f'<div style="font-size:0.85rem;color:#1A1A1A">{body_html}</div>'
+                f'<div style="font-size:0.78rem;color:#4E5B72;margin-bottom:3px">'
+                f'<b style="color:#0F1B2D">{esc(author)}</b>{tag} &nbsp;·&nbsp; {c_time}</div>'
+                f'<div style="font-size:0.85rem;color:#0F1B2D">{body_html}</div>'
                 f"</div>",
                 unsafe_allow_html=True,
             )
@@ -304,8 +304,8 @@ with tab_comments:
         st.caption("No comments yet.")
 
     st.markdown(
-        '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        'letter-spacing:0.07em;color:#6B7B6B;margin:1rem 0 0.4rem">Add Comment</div>',
+        '<div style="font-size:0.75rem;font-weight:700;'
+        'letter-spacing:0.07em;color:#4E5B72;margin:1rem 0 0.4rem">Add Comment</div>',
         unsafe_allow_html=True,
     )
     with st.form("detail_comment_form", clear_on_submit=True):
@@ -343,9 +343,9 @@ if tab_triage is not None:
         conf_text = f"{confidence * 100:.0f}% confidence" if confidence is not None else "confidence n/a"
         st.markdown(
             f'<div style="display:flex;gap:8px;align-items:center;margin-bottom:0.75rem">'
-            + badge(status_label, BRAND.get("accent", "#5a9e56"))
-            + (badge(category, "#6B7B6B") if category else "")
-            + f'<span style="font-size:0.78rem;color:#6B7B6B">{conf_text}</span>'
+            + badge(status_label, BRAND.get("accent", "#14918A"))
+            + (badge(category, "#4E5B72") if category else "")
+            + f'<span style="font-size:0.78rem;color:#4E5B72">{conf_text}</span>'
             + "</div>",
             unsafe_allow_html=True,
         )
@@ -386,13 +386,13 @@ if tab_triage is not None:
                         st.rerun()
         elif triage_status == "auto_resolved":
             st.markdown(
-                '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-                'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.4rem">Reply sent to customer</div>',
+                '<div style="font-size:0.75rem;font-weight:700;'
+                'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.4rem">Reply sent to customer</div>',
                 unsafe_allow_html=True,
             )
             st.markdown(
-                '<div style="background:#F4F6F4;border-radius:8px;padding:0.75rem 1rem;'
-                'border-left:3px solid #407E3C;font-size:0.85rem;color:#1A1A1A">'
+                '<div style="background:#F3F4F6;border-radius:8px;padding:0.75rem 1rem;'
+                'border-left:3px solid #0F766E;font-size:0.85rem;color:#0F1B2D">'
                 + esc(ticket.get("ai_suggested_reply") or "").replace("\n", "<br>")
                 + "</div>",
                 unsafe_allow_html=True,

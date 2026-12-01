@@ -17,7 +17,7 @@ render_sidebar()
 # ── Page header ───────────────────────────────────────────────────────────────
 st.markdown(
     '<h1 style="margin:0">Alerts</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Active alerts and notification rules</p>',
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Active alerts and notification rules</p>',
     unsafe_allow_html=True,
 )
 
@@ -59,7 +59,7 @@ with tab_alerts:
     # ── Severity filter ───────────────────────────────────────────────────────
     st.markdown(
         '<div style="background:#FFF;border-radius:10px;padding:0.9rem 1.1rem;'
-        'border:1px solid #DDE8DD;margin-bottom:1rem">',
+        'border:1px solid #D7DBE2;margin-bottom:1rem">',
         unsafe_allow_html=True,
     )
     ff1, ff2 = st.columns([2, 4])
@@ -96,11 +96,11 @@ with tab_alerts:
     if not filtered_alerts:
         st.markdown(
             '<div style="background:#FFFFFF;border-radius:12px;padding:2.5rem 1.5rem;'
-            'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);'
+            'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);'
             'margin-bottom:1rem;text-align:center">'
             '<div style="font-size:2rem;margin-bottom:0.5rem"><i class="fa-solid fa-circle-check" style="color:#22C55E"></i></div>'
-            '<div style="font-size:1rem;font-weight:600;color:#1A1A1A;margin-bottom:0.25rem">No alerts</div>'
-            '<div style="font-size:0.85rem;color:#6B7B6B">All clear — no open alerts match your filter.</div>'
+            '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.25rem">No alerts</div>'
+            '<div style="font-size:0.85rem;color:#4E5B72">All clear — no open alerts match your filter.</div>'
             '</div>',
             unsafe_allow_html=True,
         )
@@ -120,16 +120,16 @@ with tab_alerts:
                     + f'<div style="width:4px;height:36px;border-radius:3px;background:{sev_color};flex-shrink:0"></div>'
                     + badge(sev, sev_color)
                     + badge(status_val, BRAND["warning"] if status_val == "acknowledged" else BRAND["danger"] if status_val == "open" else BRAND["success"])
-                    + f'<span style="color:#6B7B6B;font-size:0.82rem">Device: <b style="color:#1A1A1A">{esc(hostname)}</b></span>'
-                    + f'<span style="color:#6B7B6B;font-size:0.82rem">Triggered: {triggered}</span>'
+                    + f'<span style="color:#4E5B72;font-size:0.82rem">Device: <b style="color:#0F1B2D">{esc(hostname)}</b></span>'
+                    + f'<span style="color:#4E5B72;font-size:0.82rem">Triggered: {triggered}</span>'
                     + '</div>',
                     unsafe_allow_html=True,
                 )
 
                 # Full message
                 st.markdown(
-                    '<div style="background:#F4F6F4;border-radius:8px;padding:0.75rem 1rem;'
-                    'border:1px solid #DDE8DD;margin-bottom:0.75rem;font-size:0.88rem;color:#1A1A1A">'
+                    '<div style="background:#F3F4F6;border-radius:8px;padding:0.75rem 1rem;'
+                    'border:1px solid #D7DBE2;margin-bottom:0.75rem;font-size:0.88rem;color:#0F1B2D">'
                     + esc(msg).replace("\n", "<br>")
                     + '</div>',
                     unsafe_allow_html=True,
@@ -167,9 +167,9 @@ with tab_rules:
     elif not rules:
         st.markdown(
             '<div style="background:#FFFFFF;border-radius:12px;padding:1.5rem;'
-            'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);'
+            'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);'
             'margin-bottom:1rem;text-align:center">'
-            '<div style="font-size:0.9rem;color:#6B7B6B">No alert rules configured yet. Create one below.</div>'
+            '<div style="font-size:0.9rem;color:#4E5B72">No alert rules configured yet. Create one below.</div>'
             '</div>',
             unsafe_allow_html=True,
         )
@@ -187,11 +187,11 @@ with tab_rules:
             with st.expander(rule.get("name", "Unnamed Rule"), expanded=False):
                 st.markdown(
                     '<div style="background:#FFFFFF;border-radius:12px;padding:1rem 1.2rem;'
-                    'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:0.75rem">'
+                    'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:0.75rem">'
                     '<div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center">'
-                    + f'<span style="font-size:0.82rem;color:#6B7B6B">Metric: <b style="color:#1A1A1A">{metric}</b></span>'
-                    + f'<span style="font-size:0.82rem;color:#6B7B6B">Condition: <b style="color:#1A1A1A">{operator} {threshold}</b></span>'
-                    + f'<span style="font-size:0.82rem;color:#6B7B6B">Cooldown: <b style="color:#1A1A1A">{cooldown} min</b></span>'
+                    + f'<span style="font-size:0.82rem;color:#4E5B72">Metric: <b style="color:#0F1B2D">{metric}</b></span>'
+                    + f'<span style="font-size:0.82rem;color:#4E5B72">Condition: <b style="color:#0F1B2D">{operator} {threshold}</b></span>'
+                    + f'<span style="font-size:0.82rem;color:#4E5B72">Cooldown: <b style="color:#0F1B2D">{cooldown} min</b></span>'
                     + badge(r_sev, r_color)
                     + badge("active" if is_active else "inactive", BRAND["success"] if is_active else BRAND["muted"])
                     + '</div></div>',
@@ -223,7 +223,7 @@ with tab_rules:
 
     st.markdown(
         '<div style="background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;'
-        'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem">',
+        'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem">',
         unsafe_allow_html=True,
     )
     with st.form("create_alert_rule_form", clear_on_submit=True):

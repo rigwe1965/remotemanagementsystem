@@ -14,12 +14,12 @@ from utils.sanitize import esc
 st.set_page_config(page_title="Automation — RMM", layout="wide")
 inject_css()
 
-st.markdown('<h1 style="margin:0">Automation Profiles</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Schedule and manage automated maintenance tasks across devices</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Automation Profiles</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Schedule and manage automated maintenance tasks across devices</p>', unsafe_allow_html=True)
 
 client = require_auth()
 render_sidebar()
 
-CARD = "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+CARD = "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 
 tab1, tab2 = st.tabs(["Profile List", "Create / Edit Profile"])
 
@@ -43,12 +43,12 @@ with tab1:
                 f'<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem">'
                 f'<div style="display:flex;align-items:center;gap:0.6rem">'
                 f'{status_dot}'
-                f'<span style="font-weight:700;font-size:1rem;color:#1A1A1A">{esc(profile["name"])}</span>'
+                f'<span style="font-weight:700;font-size:1rem;color:#0F1B2D">{esc(profile["name"])}</span>'
                 f'<span style="background:{status_color}1A;color:{status_color};padding:2px 9px;border-radius:20px;font-size:0.72rem;font-weight:700;border:1px solid {status_color}33">{status_label.upper()}</span>'
                 f'</div>'
                 f'<div style="display:flex;align-items:center;gap:1.5rem">'
-                f'<span style="font-size:0.82rem;color:#6B7B6B">Schedule: <b style="color:#1A1A1A">{sched}</b></span>'
-                f'<span style="font-size:0.82rem;color:#6B7B6B">Last run: <b style="color:#1A1A1A">{last_run}</b></span>'
+                f'<span style="font-size:0.82rem;color:#4E5B72">Schedule: <b style="color:#0F1B2D">{sched}</b></span>'
+                f'<span style="font-size:0.82rem;color:#4E5B72">Last run: <b style="color:#0F1B2D">{last_run}</b></span>'
                 f'</div>'
                 f'</div></div>'
             )
@@ -131,24 +131,24 @@ with tab2:
     col_os, col_sw, col_disk, col_maint = st.columns(4)
 
     # NinjaOne-style dark header per column
-    col_header_style = "background:#1A2B1A;color:#FFFFFF;border-radius:8px 8px 0 0;padding:0.55rem 0.9rem;font-size:0.82rem;font-weight:700;letter-spacing:0.04em;margin-bottom:0.75rem"
+    col_header_style = "background:#0F1B2D;color:#FFFFFF;border-radius:8px 8px 0 0;padding:0.55rem 0.9rem;font-size:0.82rem;font-weight:700;letter-spacing:0.04em;margin-bottom:0.75rem"
 
     with col_os:
         st.markdown(f'<div style="{col_header_style}">OS PATCH MANAGEMENT</div>', unsafe_allow_html=True)
         os_enabled = st.checkbox("Install all Windows patch updates",
                                  value=os_cfg.get("enabled", False), key="os_enabled")
         if os_enabled:
-            st.markdown('<span style="font-size:0.78rem;color:#6B7B6B;font-weight:600">CRITICAL UPDATES</span>', unsafe_allow_html=True)
+            st.markdown('<span style="font-size:0.78rem;color:#4E5B72;font-weight:600">CRITICAL UPDATES</span>', unsafe_allow_html=True)
             os_critical = st.checkbox("Critical updates", value=os_cfg.get("critical", True), key="os_crit")
-            st.markdown('<span style="font-size:0.78rem;color:#6B7B6B;font-weight:600">SECURITY UPDATES</span>', unsafe_allow_html=True)
+            st.markdown('<span style="font-size:0.78rem;color:#4E5B72;font-weight:600">SECURITY UPDATES</span>', unsafe_allow_html=True)
             os_security = st.checkbox("Security updates", value=os_cfg.get("security", True), key="os_sec")
             os_def = st.checkbox("Definition updates", value=os_cfg.get("definitions", True), key="os_def")
             os_roll = st.checkbox("Update rollups", value=os_cfg.get("rollups", False), key="os_roll")
-            st.markdown('<span style="font-size:0.78rem;color:#6B7B6B;font-weight:600">SERVICE PACKS</span>', unsafe_allow_html=True)
+            st.markdown('<span style="font-size:0.78rem;color:#4E5B72;font-weight:600">SERVICE PACKS</span>', unsafe_allow_html=True)
             os_sp = st.checkbox("Service pack updates", value=os_cfg.get("service_packs", False), key="os_sp")
             os_feat = st.checkbox("Feature packs", value=os_cfg.get("feature_packs", False), key="os_feat")
             os_upd = st.checkbox("Updates", value=os_cfg.get("updates", True), key="os_upd")
-            st.markdown('<span style="font-size:0.78rem;color:#6B7B6B;font-weight:600">DRIVERS & TOOLS</span>', unsafe_allow_html=True)
+            st.markdown('<span style="font-size:0.78rem;color:#4E5B72;font-weight:600">DRIVERS & TOOLS</span>', unsafe_allow_html=True)
             os_hw = st.checkbox("Hardware driver updates", value=os_cfg.get("drivers", False), key="os_hw")
             os_off = st.checkbox("Office updates", value=os_cfg.get("office", False), key="os_off")
             os_tool = st.checkbox("Tool updates", value=os_cfg.get("tools", False), key="os_tool")
@@ -159,16 +159,16 @@ with tab2:
     with col_sw:
         st.markdown(f'<div style="{col_header_style}">SOFTWARE PATCH MANAGEMENT</div>', unsafe_allow_html=True)
         sw_update_all = st.checkbox("Update All", value=sw_cfg.get("update_all", False), key="sw_all")
-        st.markdown('<span style="font-size:0.78rem;color:#6B7B6B;font-weight:600">EXCLUDED SOFTWARE PATCHES</span>', unsafe_allow_html=True)
+        st.markdown('<span style="font-size:0.78rem;color:#4E5B72;font-weight:600">EXCLUDED SOFTWARE PATCHES</span>', unsafe_allow_html=True)
         excluded_raw = st.text_area(
             "One per line",
             value="\n".join(sw_cfg.get("excluded", [])),
             height=80, key="sw_excl",
             label_visibility="collapsed"
         )
-        st.markdown('<span style="font-size:0.78rem;color:#6B7B6B;font-weight:600">SOFTWARE BUNDLE</span>', unsafe_allow_html=True)
+        st.markdown('<span style="font-size:0.78rem;color:#4E5B72;font-weight:600">SOFTWARE BUNDLE</span>', unsafe_allow_html=True)
         bundle_raw = st.text_input("Bundle name", value=", ".join(sw_cfg.get("bundles", [])), key="sw_bundle")
-        st.markdown('<span style="font-size:0.78rem;color:#6B7B6B;font-weight:600">UPGRADES</span>', unsafe_allow_html=True)
+        st.markdown('<span style="font-size:0.78rem;color:#4E5B72;font-weight:600">UPGRADES</span>', unsafe_allow_html=True)
         sw_upgrade_os = st.checkbox("Upgrade Windows 10 (latest build)",
                                     value=sw_cfg.get("upgrade_os", False), key="sw_upgrade")
 

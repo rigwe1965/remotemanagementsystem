@@ -26,7 +26,7 @@ if user.get("role") not in ("admin", "superadmin"):
 
 st.markdown(
     '<h1 style="margin:0">Usage Monitoring</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">'
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">'
     'API calls, AI token consumption, and estimated cost — visible only to Administrators</p>',
     unsafe_allow_html=True,
 )

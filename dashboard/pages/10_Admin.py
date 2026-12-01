@@ -23,11 +23,11 @@ if user.get("role") not in ("admin", "superadmin"):
     st.stop()
 
 # ── Page header ────────────────────────────────────────────────────────────────
-st.markdown('<h1 style="margin:0">Admin</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">System administration and audit</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Admin</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">System administration and audit</p>', unsafe_allow_html=True)
 
 CARD = (
     "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;"
-    "border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+    "border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 )
 
 ACTION_COLORS = {
@@ -57,13 +57,13 @@ with tab_sysinfo:
     with col_user:
         st.markdown(
             f'<div style="{CARD}">'
-            f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.75rem">Current User</div>'
-            f'<div style="font-size:1.1rem;font-weight:700;color:#1A1A1A;margin-bottom:0.25rem">{esc(user.get("full_name") or user.get("email","—"))}</div>'
+            f'<div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.75rem">Current User</div>'
+            f'<div style="font-size:1.1rem;font-weight:700;color:#0F1B2D;margin-bottom:0.25rem">{esc(user.get("full_name") or user.get("email","—"))}</div>'
             f'<div style="margin-bottom:0.5rem">'
-            + badge(user.get("role","unknown"), "#407E3C")
+            + badge(user.get("role","unknown"), "#0F766E")
             + f'</div>'
-            f'<div style="display:flex;gap:6px;margin-bottom:0.3rem"><span style="font-size:0.8rem;color:#6B7B6B;min-width:48px">Email</span><span style="font-size:0.8rem;color:#1A1A1A">{esc(user.get("email","—"))}</span></div>'
-            f'<div style="display:flex;gap:6px"><span style="font-size:0.8rem;color:#6B7B6B;min-width:48px">Role</span><span style="font-size:0.8rem;color:#1A1A1A;text-transform:capitalize">{user.get("role","—")}</span></div>'
+            f'<div style="display:flex;gap:6px;margin-bottom:0.3rem"><span style="font-size:0.8rem;color:#4E5B72;min-width:48px">Email</span><span style="font-size:0.8rem;color:#0F1B2D">{esc(user.get("email","—"))}</span></div>'
+            f'<div style="display:flex;gap:6px"><span style="font-size:0.8rem;color:#4E5B72;min-width:48px">Role</span><span style="font-size:0.8rem;color:#0F1B2D;text-transform:capitalize">{user.get("role","—")}</span></div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -72,21 +72,21 @@ with tab_sysinfo:
         support_email = os.getenv("SUPPORT_IMAP_USER", "")
         support_configured = bool(support_email and os.getenv("SUPPORT_IMAP_HOST", ""))
         support_line = (
-            f'<div style="display:flex;gap:6px;margin-top:0.5rem"><span style="font-size:0.8rem;color:#6B7B6B;min-width:72px">Support</span>'
-            f'<span style="font-size:0.8rem;color:#407E3C;font-family:monospace">{support_email}</span></div>'
+            f'<div style="display:flex;gap:6px;margin-top:0.5rem"><span style="font-size:0.8rem;color:#4E5B72;min-width:72px">Support</span>'
+            f'<span style="font-size:0.8rem;color:#0F766E;font-family:monospace">{support_email}</span></div>'
             if support_configured else
-            f'<div style="display:flex;gap:6px;margin-top:0.5rem"><span style="font-size:0.8rem;color:#6B7B6B;min-width:72px">Support</span>'
+            f'<div style="display:flex;gap:6px;margin-top:0.5rem"><span style="font-size:0.8rem;color:#4E5B72;min-width:72px">Support</span>'
             f'<span style="font-size:0.8rem;color:#8492A6">not configured</span></div>'
         )
         st.markdown(
             f'<div style="{CARD}">'
-            f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.75rem">System</div>'
-            f'<div style="display:flex;gap:6px;margin-bottom:0.5rem"><span style="font-size:0.8rem;color:#6B7B6B;min-width:72px">API URL</span>'
-            f'<span style="font-size:0.8rem;color:#407E3C;font-family:monospace;word-break:break-all">{API_URL}</span></div>'
-            f'<div style="display:flex;gap:6px;margin-bottom:0.5rem"><span style="font-size:0.8rem;color:#6B7B6B;min-width:72px">Dashboard</span>'
-            f'<span style="font-size:0.8rem;color:#407E3C;font-family:monospace;word-break:break-all">{DASH_URL}</span></div>'
-            f'<div style="display:flex;gap:6px"><span style="font-size:0.8rem;color:#6B7B6B;min-width:72px">DB</span>'
-            f'<span style="font-size:0.8rem;color:#1A1A1A;font-family:monospace">localhost:5432 / rmmdb</span></div>'
+            f'<div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.75rem">System</div>'
+            f'<div style="display:flex;gap:6px;margin-bottom:0.5rem"><span style="font-size:0.8rem;color:#4E5B72;min-width:72px">API URL</span>'
+            f'<span style="font-size:0.8rem;color:#0F766E;font-family:monospace;word-break:break-all">{API_URL}</span></div>'
+            f'<div style="display:flex;gap:6px;margin-bottom:0.5rem"><span style="font-size:0.8rem;color:#4E5B72;min-width:72px">Dashboard</span>'
+            f'<span style="font-size:0.8rem;color:#0F766E;font-family:monospace;word-break:break-all">{DASH_URL}</span></div>'
+            f'<div style="display:flex;gap:6px"><span style="font-size:0.8rem;color:#4E5B72;min-width:72px">DB</span>'
+            f'<span style="font-size:0.8rem;color:#0F1B2D;font-family:monospace">localhost:5432 / rmmdb</span></div>'
             + support_line +
             f'</div>',
             unsafe_allow_html=True,
@@ -101,22 +101,22 @@ with tab_sysinfo:
 
         st.markdown(
             f'<div style="{CARD}">'
-            f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.75rem">Services</div>'
+            f'<div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.75rem">Services</div>'
             f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:0.55rem">'
             f'<div style="width:8px;height:8px;border-radius:50%;background:{api_dot};flex-shrink:0"></div>'
-            f'<span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">Flask API</span>'
+            f'<span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">Flask API</span>'
             f'<span style="font-size:0.75rem;color:{api_dot};margin-left:auto">{api_label}</span></div>'
             f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:0.55rem">'
             f'<div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0"></div>'
-            f'<span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">Streamlit Dashboard</span>'
+            f'<span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">Streamlit Dashboard</span>'
             f'<span style="font-size:0.75rem;color:#22C55E;margin-left:auto">Running</span></div>'
             f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:0.55rem">'
             f'<div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>'
-            f'<span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">PostgreSQL</span>'
+            f'<span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">PostgreSQL</span>'
             f'<span style="font-size:0.75rem;color:#F59E0B;margin-left:auto">localhost:5432</span></div>'
             f'<div style="display:flex;align-items:center;gap:8px">'
             f'<div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>'
-            f'<span style="font-size:0.82rem;color:#1A1A1A;font-weight:500">Redis / Celery</span>'
+            f'<span style="font-size:0.82rem;color:#0F1B2D;font-weight:500">Redis / Celery</span>'
             f'<span style="font-size:0.75rem;color:#F59E0B;margin-left:auto">localhost:6379</span></div>'
             f'</div>',
             unsafe_allow_html=True,
@@ -141,9 +141,9 @@ with tab_sysinfo:
 
     st.markdown(
         f'<div style="{CARD}">'
-        f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.75rem">Agent Enrollment Token</div>'
-        f'<div style="font-size:0.8rem;color:#4B5B4B;margin-bottom:0.75rem">'
+        f'<div style="font-size:0.72rem;font-weight:700;'
+        f'letter-spacing:0.08em;color:#4E5B72;margin-bottom:0.75rem">Agent Enrollment Token</div>'
+        f'<div style="font-size:0.8rem;color:#4E5B72;margin-bottom:0.75rem">'
         f'Paste this token into <code>config.ini → org_token</code> on any machine you want to enroll. '
         f'Keep it secret — anyone with this token can register devices to your org.</div>'
         f'</div>',
@@ -157,9 +157,9 @@ with tab_sysinfo:
 
     st.markdown(
         f'<div style="{CARD}">'
-        f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.08em;color:#6B7B6B;margin-bottom:0.75rem">WiFi / LAN Agent Setup</div>'
-        f'<div style="font-size:0.8rem;color:#4B5B4B;margin-bottom:0.75rem">'
+        f'<div style="font-size:0.72rem;font-weight:700;'
+        f'letter-spacing:0.08em;color:#4E5B72;margin-bottom:0.75rem">WiFi / LAN Agent Setup</div>'
+        f'<div style="font-size:0.8rem;color:#4E5B72;margin-bottom:0.75rem">'
         f'Server hostname: <b>{server_hostname}</b>. Copy an IP below, '
         f'then use it as the <code>url</code> in <code>agent/config.ini</code> '
         f'on any device you want to enroll over WiFi or LAN.</div>'
@@ -245,8 +245,8 @@ with tab_audit:
     elif not feed:
         st.markdown(
             f'<div style="{CARD};text-align:center;padding:2.5rem 1.5rem">'
-            f'<div style="font-size:1.8rem;margin-bottom:0.5rem"><i class="fa-solid fa-pen-to-square" style="color:#6B7B6B"></i></div>'
-            f'<div style="font-size:0.95rem;font-weight:600;color:#1A1A1A">No audit events yet</div>'
+            f'<div style="font-size:1.8rem;margin-bottom:0.5rem"><i class="fa-solid fa-pen-to-square" style="color:#4E5B72"></i></div>'
+            f'<div style="font-size:0.95rem;font-weight:600;color:#0F1B2D">No audit events yet</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -264,7 +264,7 @@ with tab_audit:
         cnt_col, exp_col = st.columns([5, 1])
         with cnt_col:
             st.markdown(
-                f'<div style="font-size:0.8rem;color:#6B7B6B;margin-bottom:0.6rem"><b>{len(items)}</b> events</div>',
+                f'<div style="font-size:0.8rem;color:#4E5B72;margin-bottom:0.6rem"><b>{len(items)}</b> events</div>',
                 unsafe_allow_html=True,
             )
         with exp_col:
@@ -297,21 +297,21 @@ with tab_audit:
             # Build user cell: "Full Name\nemail" or just email/dash
             if user_full_name and user_full_name != "—":
                 user_cell = (
-                    f'<span style="font-weight:600;color:#1A1A1A">{esc(user_full_name)}</span>'
-                    f'<br><span style="color:#6B7B6B;font-size:0.73rem">{esc(user_email)}</span>'
+                    f'<span style="font-weight:600;color:#0F1B2D">{esc(user_full_name)}</span>'
+                    f'<br><span style="color:#4E5B72;font-size:0.73rem">{esc(user_email)}</span>'
                 )
             elif user_email and user_email != "—":
-                user_cell = f'<span style="color:#1A1A1A">{esc(user_email)}</span>'
+                user_cell = f'<span style="color:#0F1B2D">{esc(user_email)}</span>'
             else:
-                user_cell = '<span style="color:#6B7B6B">—</span>'
-            color = ACTION_COLORS.get(action, "#6B7B6B")
+                user_cell = '<span style="color:#4E5B72">—</span>'
+            color = ACTION_COLORS.get(action, "#4E5B72")
             resource_display = esc(f"{resource_type}:{resource_id}" if resource_id else resource_type)
             rows_html = (rows_html
                 + f'<tr>'
                 + f'<td style="padding:0.5rem 0.75rem;white-space:nowrap"><span style="background:{color}1A;color:{color};padding:2px 9px;border-radius:5px;font-size:0.7rem;font-weight:700;border:1px solid {color}33">{action}</span></td>'
-                + f'<td style="padding:0.5rem 0.75rem;font-size:0.82rem;color:#1A1A1A;font-weight:500">{resource_display}</td>'
-                + f'<td style="padding:0.5rem 0.75rem;font-size:0.78rem;color:#6B7B6B;white-space:nowrap">{ts}</td>'
-                + f'<td style="padding:0.5rem 0.75rem;font-size:0.78rem;color:#6B7B6B;font-family:monospace">{esc(ip)}</td>'
+                + f'<td style="padding:0.5rem 0.75rem;font-size:0.82rem;color:#0F1B2D;font-weight:500">{resource_display}</td>'
+                + f'<td style="padding:0.5rem 0.75rem;font-size:0.78rem;color:#4E5B72;white-space:nowrap">{ts}</td>'
+                + f'<td style="padding:0.5rem 0.75rem;font-size:0.78rem;color:#4E5B72;font-family:monospace">{esc(ip)}</td>'
                 + f'<td style="padding:0.5rem 0.75rem;font-size:0.82rem;line-height:1.4">{user_cell}</td>'
                 + f'</tr>'
             )
@@ -319,12 +319,12 @@ with tab_audit:
         table_html = (
             f'<div style="{CARD};padding:0;overflow:hidden">'
             f'<table style="width:100%;border-collapse:collapse">'
-            f'<thead><tr style="border-bottom:1px solid #DDE8DD;background:#FAFCFA">'
-            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;white-space:nowrap">Action</th>'
-            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B">Resource</th>'
-            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;white-space:nowrap">Timestamp</th>'
-            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B">IP Address</th>'
-            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B">User</th>'
+            f'<thead><tr style="border-bottom:1px solid #D7DBE2;background:#F7F8FA">'
+            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;color:#4E5B72;white-space:nowrap">Action</th>'
+            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;color:#4E5B72">Resource</th>'
+            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;color:#4E5B72;white-space:nowrap">Timestamp</th>'
+            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;color:#4E5B72">IP Address</th>'
+            f'<th style="padding:0.6rem 0.75rem;text-align:left;font-size:0.7rem;font-weight:700;color:#4E5B72">User</th>'
             f'</tr></thead>'
             f'<tbody>'
             + rows_html
@@ -341,9 +341,9 @@ with tab_users:
 
     ROLE_COLORS = {
         "superadmin": "#7C3AED",
-        "admin": "#407E3C",
+        "admin": "#0F766E",
         "technician": "#3B82F6",
-        "viewer": "#6B7B6B",
+        "viewer": "#4E5B72",
         "client": "#F59E0B",
     }
 
@@ -422,7 +422,7 @@ with tab_users:
         if show_inactive and inactive_count:
             count_label += f" · <b>{inactive_count}</b> inactive"
         st.markdown(
-            f'<div style="font-size:0.8rem;color:#6B7B6B;margin-bottom:0.6rem">{count_label}</div>',
+            f'<div style="font-size:0.8rem;color:#4E5B72;margin-bottom:0.6rem">{count_label}</div>',
             unsafe_allow_html=True,
         )
 
@@ -436,7 +436,7 @@ with tab_users:
             uactive = u.get("is_active", True)
             u_locked = u.get("is_locked", False)
             u_attempts = u.get("failed_login_attempts", 0)
-            rc = ROLE_COLORS.get(urole, "#6B7B6B")
+            rc = ROLE_COLORS.get(urole, "#4E5B72")
             created = fmt_datetime(u.get("created_at", ""))
             is_self = uid == current_uid
 
@@ -449,7 +449,7 @@ with tab_users:
             elif u_attempts > 0:
                 extra_badges += f'<span style="background:#F59E0B20;color:#B45309;padding:2px 8px;border-radius:5px;font-size:0.68rem;font-weight:700;border:1px solid #F59E0B33;margin-left:4px">⚠ {u_attempts} attempt(s)</span>'
 
-            border_color = "#FECACA" if u_locked else ("#E5E7EB" if not uactive else "#DDE8DD")
+            border_color = "#FECACA" if u_locked else ("#E5E7EB" if not uactive else "#D7DBE2")
 
             with st.container():
                 col_info, col_actions = st.columns([4, 2])
@@ -458,11 +458,11 @@ with tab_users:
                         f'<div style="background:#FFFFFF;border:1px solid {border_color};border-radius:10px;'
                         f'padding:0.75rem 1rem;margin-bottom:0.5rem">'
                         f'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
-                        f'<div style="font-weight:600;color:{"#9CA3AF" if not uactive else "#1A1A1A"};font-size:0.88rem">{esc(uname)}</div>'
+                        f'<div style="font-weight:600;color:{"#9CA3AF" if not uactive else "#0F1B2D"};font-size:0.88rem">{esc(uname)}</div>'
                         f'<span style="background:{rc}1A;color:{rc};padding:2px 8px;border-radius:5px;font-size:0.68rem;font-weight:700;border:1px solid {rc}33">{urole.upper()}</span>'
                         + extra_badges
                         + f'</div>'
-                        f'<div style="font-size:0.78rem;color:#6B7B6B;margin-top:2px">{esc(uemail)} · Created {created}</div>'
+                        f'<div style="font-size:0.78rem;color:#4E5B72;margin-top:2px">{esc(uemail)} · Created {created}</div>'
                         f'</div>',
                         unsafe_allow_html=True,
                     )
@@ -601,7 +601,7 @@ with tab_depts:
             with d2:
                 nd_desc = st.text_input("Description (optional)")
             with d3:
-                nd_color = st.text_input("Color (hex)", value="#407E3C")
+                nd_color = st.text_input("Color (hex)", value="#0F766E")
             d_submit = st.form_submit_button("Create Department", width='stretch')
             if d_submit:
                 if not nd_name.strip():
@@ -610,7 +610,7 @@ with tab_depts:
                     _, derr = client.create_department({
                         "name": nd_name.strip(),
                         "description": nd_desc.strip() or None,
-                        "color": nd_color.strip() or "#407E3C",
+                        "color": nd_color.strip() or "#0F766E",
                     })
                     if derr:
                         st.error(f"Failed: {derr}")
@@ -634,7 +634,7 @@ with tab_depts:
         for dept in depts:
             did = dept["id"]
             dname = dept["name"]
-            dcolor = dept.get("color", "#407E3C")
+            dcolor = dept.get("color", "#0F766E")
             ddesc = dept.get("description") or ""
             dmembers = dept.get("members", [])
             member_count = dept.get("member_count", len(dmembers))
@@ -644,8 +644,8 @@ with tab_depts:
                 st.markdown(
                     f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:0.75rem">'
                     f'<div style="width:14px;height:14px;border-radius:50%;background:{dcolor}"></div>'
-                    f'<span style="font-size:0.85rem;color:#6B7B6B">{esc(ddesc) or "No description"}</span>'
-                    + (f'<span style="background:#407E3C1A;color:#407E3C;padding:2px 8px;border-radius:5px;font-size:0.7rem;font-weight:700;border:1px solid #407E3C33">BUILT-IN</span>' if is_helpdesk else "")
+                    f'<span style="font-size:0.85rem;color:#4E5B72">{esc(ddesc) or "No description"}</span>'
+                    + (f'<span style="background:#0F766E1A;color:#0F766E;padding:2px 8px;border-radius:5px;font-size:0.7rem;font-weight:700;border:1px solid #0F766E33">BUILT-IN</span>' if is_helpdesk else "")
                     + '</div>',
                     unsafe_allow_html=True,
                 )
@@ -673,8 +673,8 @@ with tab_depts:
 
                 # Member management
                 st.markdown(
-                    '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-                    'letter-spacing:0.07em;color:#6B7B6B;margin:0.75rem 0 0.4rem">Members</div>',
+                    '<div style="font-size:0.75rem;font-weight:700;'
+                    'letter-spacing:0.07em;color:#4E5B72;margin:0.75rem 0 0.4rem">Members</div>',
                     unsafe_allow_html=True,
                 )
                 member_ids = {m["id"] for m in dmembers}
@@ -750,8 +750,8 @@ with tab_org:
 
     # ── Company details form ──────────────────────────────────────────────────
     st.markdown(
-        f'<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.75rem">Company Information</div>',
+        f'<div style="font-size:0.75rem;font-weight:700;'
+        f'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.75rem">Company Information</div>',
         unsafe_allow_html=True,
     )
 
@@ -800,8 +800,8 @@ with tab_org:
     # ── White-label branding ─────────────────────────────────────────────────
     st.markdown("<div style='height:1.5rem'></div>", unsafe_allow_html=True)
     st.markdown(
-        f'<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.75rem">White-Label Branding</div>',
+        f'<div style="font-size:0.75rem;font-weight:700;'
+        f'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.75rem">White-Label Branding</div>',
         unsafe_allow_html=True,
     )
 
@@ -812,7 +812,7 @@ with tab_org:
                                          value=org.get("app_name", "RMM System"),
                                          help="Shown on login page, browser tab, and sidebar")
             brand_color = st.text_input("Primary Color (hex)",
-                                         value=org.get("primary_color", "#407E3C"),
+                                         value=org.get("primary_color", "#0F766E"),
                                          help="e.g. #2563EB for blue, #DC2626 for red")
         with bc2:
             brand_tagline = st.text_input("Tagline",
@@ -820,7 +820,7 @@ with tab_org:
                                            help="Sub-heading shown below app name on login page")
             st.markdown(
                 f'<div style="margin-top:1.6rem;width:100%;height:40px;border-radius:7px;'
-                f'background:{org.get("primary_color","#407E3C")};display:flex;align-items:center;'
+                f'background:{org.get("primary_color","#0F766E")};display:flex;align-items:center;'
                 f'justify-content:center;color:#fff;font-weight:600;font-size:0.85rem">'
                 f'Color Preview</div>',
                 unsafe_allow_html=True,
@@ -830,7 +830,7 @@ with tab_org:
     if save_brand:
         import re
         if brand_color and not re.match(r'^#[0-9A-Fa-f]{6}$', brand_color):
-            st.error("Primary color must be a valid hex code (e.g. #407E3C)")
+            st.error("Primary color must be a valid hex code (e.g. #0F766E)")
         else:
             _, berr = client.update_org_settings({
                 "app_name":      brand_name,
@@ -849,8 +849,8 @@ with tab_org:
     # ── Logo management ───────────────────────────────────────────────────────
     st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
     st.markdown(
-        f'<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.75rem">Company Logo</div>',
+        f'<div style="font-size:0.75rem;font-weight:700;'
+        f'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.75rem">Company Logo</div>',
         unsafe_allow_html=True,
     )
 
@@ -867,7 +867,7 @@ with tab_org:
                 st.info("Logo preview unavailable.")
         else:
             st.markdown(
-                '<div style="width:180px;height:70px;border-radius:8px;border:2px dashed #DDE8DD;'
+                '<div style="width:180px;height:70px;border-radius:8px;border:2px dashed #D7DBE2;'
                 'display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:0.8rem">'
                 'No logo set</div>',
                 unsafe_allow_html=True,
@@ -904,8 +904,8 @@ with tab_org:
     # ── Regional Settings ─────────────────────────────────────────────────────
     st.markdown("<div style='height:1.5rem'></div>", unsafe_allow_html=True)
     st.markdown(
-        f'<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.75rem">Regional Settings</div>',
+        f'<div style="font-size:0.75rem;font-weight:700;'
+        f'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.75rem">Regional Settings</div>',
         unsafe_allow_html=True,
     )
 
@@ -961,7 +961,7 @@ with tab_org:
 with tab_triage:
     st.markdown("<div style='height:0.25rem'></div>", unsafe_allow_html=True)
     st.markdown(
-        '<div style="font-size:0.82rem;color:#6B7B6B;margin-bottom:1rem">'
+        '<div style="font-size:0.82rem;color:#4E5B72;margin-bottom:1rem">'
         'Every new ticket is automatically categorized by AI. A category only auto-resolves '
         'tickets (replies to the customer and closes the ticket) when <b>Auto-resolve</b> is on '
         'below. While <b>Shadow mode</b> is also on, the AI drafts a reply but a technician must '
@@ -980,8 +980,8 @@ with tab_triage:
         cid = cat["id"]
         st.markdown(
             f'<div style="{CARD}">'
-            f'<div style="font-weight:700;color:#1A1A1A;font-size:0.92rem">{esc(cat["label"])}</div>'
-            f'<div style="font-size:0.8rem;color:#6B7B6B;margin-bottom:0.5rem">{esc(cat.get("description") or "")}</div>'
+            f'<div style="font-weight:700;color:#0F1B2D;font-size:0.92rem">{esc(cat["label"])}</div>'
+            f'<div style="font-size:0.8rem;color:#4E5B72;margin-bottom:0.5rem">{esc(cat.get("description") or "")}</div>'
             f'</div>',
             unsafe_allow_html=True,
         )

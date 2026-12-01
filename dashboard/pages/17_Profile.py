@@ -16,13 +16,13 @@ user = current_user() or {}
 
 st.markdown(
     '<h1 style="margin:0">My Profile</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Account settings and security</p>',
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Account settings and security</p>',
     unsafe_allow_html=True,
 )
 
 CARD = (
     "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;"
-    "border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+    "border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 )
 
 col_left, col_right = st.columns([1, 1], gap="large")
@@ -70,7 +70,7 @@ with col_left:
             help="JPEG, PNG or WebP — max 2 MB. Resized to 200×200.",
         )
         st.markdown(
-            "<div style='font-size:0.78rem;color:#6B7B6B;margin-top:0.2rem'>"
+            "<div style='font-size:0.78rem;color:#4E5B72;margin-top:0.2rem'>"
             "JPEG · PNG · WebP &nbsp;·&nbsp; max 2 MB</div>",
             unsafe_allow_html=True,
         )
@@ -112,15 +112,15 @@ with col_left:
     st.markdown("**Account**")
     st.markdown(
         f"<div style='margin:0.75rem 0'>"
-        f"<div style='font-size:0.82rem;color:#6B7B6B;margin-bottom:2px'>Full name</div>"
+        f"<div style='font-size:0.82rem;color:#4E5B72;margin-bottom:2px'>Full name</div>"
         f"<div style='font-weight:600'>{esc(full_name) or '—'}</div>"
         f"</div>"
         f"<div style='margin:0.75rem 0'>"
-        f"<div style='font-size:0.82rem;color:#6B7B6B;margin-bottom:2px'>Email</div>"
+        f"<div style='font-size:0.82rem;color:#4E5B72;margin-bottom:2px'>Email</div>"
         f"<div style='font-weight:600'>{esc(user.get('email',''))}</div>"
         f"</div>"
         f"<div style='margin:0.75rem 0'>"
-        f"<div style='font-size:0.82rem;color:#6B7B6B;margin-bottom:2px'>Role</div>"
+        f"<div style='font-size:0.82rem;color:#4E5B72;margin-bottom:2px'>Role</div>"
         f"<span style='background:{pb};color:{pc};padding:3px 10px;border-radius:20px;"
         f"font-size:0.72rem;font-weight:700'>{role.upper()}</span>"
         f"</div>",
@@ -168,7 +168,7 @@ with col_right:
             unsafe_allow_html=True,
         )
         st.markdown(
-            "<p style='color:#6B7B6B;font-size:0.85rem;margin:0.75rem 0'>"
+            "<p style='color:#4E5B72;font-size:0.85rem;margin:0.75rem 0'>"
             "MFA is active. Enter your password to disable it.</p>",
             unsafe_allow_html=True,
         )
@@ -197,7 +197,7 @@ with col_right:
             unsafe_allow_html=True,
         )
         st.markdown(
-            "<p style='color:#6B7B6B;font-size:0.85rem;margin:0.75rem 0'>"
+            "<p style='color:#4E5B72;font-size:0.85rem;margin:0.75rem 0'>"
             "Protect your account with a TOTP authenticator app "
             "(Google Authenticator, Authy, 1Password, etc.).</p>",
             unsafe_allow_html=True,
@@ -226,7 +226,7 @@ with col_right:
                 qr  = qrcode.QRCode(box_size=6, border=2)
                 qr.add_data(uri)
                 qr.make(fit=True)
-                img = qr.make_image(fill_color="#0F1B10", back_color="#FFFFFF")
+                img = qr.make_image(fill_color="#0F1B2D", back_color="#FFFFFF")
                 buf = io.BytesIO()
                 img.save(buf, format="PNG")
                 buf.seek(0)
@@ -236,9 +236,9 @@ with col_right:
                 st.code(uri, language=None)
 
             st.markdown(
-                f"<div style='background:#F8FAF8;border:1px solid #DDE8DD;border-radius:8px;"
+                f"<div style='background:#F7F8FA;border:1px solid #D7DBE2;border-radius:8px;"
                 f"padding:0.6rem 0.9rem;margin:0.5rem 0;font-size:0.82rem'>"
-                f"<span style='color:#6B7B6B'>Manual entry key:</span><br>"
+                f"<span style='color:#4E5B72'>Manual entry key:</span><br>"
                 f"<code style='font-size:0.9rem;font-weight:700;letter-spacing:0.08em'>{secret}</code>"
                 f"</div>",
                 unsafe_allow_html=True,

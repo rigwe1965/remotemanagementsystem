@@ -20,7 +20,7 @@ render_sidebar()
 
 st.markdown("""
 <h1 style="margin:0">Devices</h1>
-<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">
+<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">
 All registered endpoints — agent-managed and agentless (WiFi discovered)</p>
 """, unsafe_allow_html=True)
 
@@ -147,7 +147,7 @@ tabs = st.tabs(tab_labels)
 # ── Helper: percent bar ───────────────────────────────────────────────────────
 def _pct_bar(pct: float, color: str) -> str:
     return (
-        f'<div style="background:#EEF2EE;border-radius:3px;height:4px;margin-top:3px">'
+        f'<div style="background:#ECEEF2;border-radius:3px;height:4px;margin-top:3px">'
         f'<div style="background:{color};width:{min(pct,100):.0f}%;height:4px;border-radius:3px"></div></div>'
     )
 
@@ -170,37 +170,35 @@ def _render_agentless_row(device: dict, tab_key: str = ""):
 
         with c1:
             st.markdown(f"""
-<div style="background:#FAFCFA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E8EEE8">
-    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;
-                letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">Network</div>
+<div style="background:#F7F8FA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E4E7EC">
+    <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">Network</div>
     <table style="width:100%;border-collapse:collapse;font-size:0.83rem">
-        <tr><td style="color:#6B7B6B;padding:2px 0;width:40%">IP</td>
-            <td style="color:#1A1A1A;font-family:monospace;font-weight:600">{esc(device.get('ip_address','—'))}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">MAC</td>
-            <td style="color:#1A1A1A;font-family:monospace;font-size:0.8rem">{esc(device.get('mac_address','—'))}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Vendor</td>
-            <td style="color:#1A1A1A">{esc(device.get('vendor','Unknown'))}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Platform</td>
-            <td style="color:#1A1A1A">{PLATFORM_ICON_HTML.get(platform, "")} {platform}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Device type</td>
-            <td style="color:#1A1A1A;text-transform:capitalize">{dev_type}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Last seen</td>
-            <td style="color:#1A1A1A">{fmt_datetime(device.get('last_seen'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0;width:40%">IP</td>
+            <td style="color:#0F1B2D;font-family:monospace;font-weight:600">{esc(device.get('ip_address','—'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">MAC</td>
+            <td style="color:#0F1B2D;font-family:monospace;font-size:0.8rem">{esc(device.get('mac_address','—'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Vendor</td>
+            <td style="color:#0F1B2D">{esc(device.get('vendor','Unknown'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Platform</td>
+            <td style="color:#0F1B2D">{PLATFORM_ICON_HTML.get(platform, "")} {platform}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Device type</td>
+            <td style="color:#0F1B2D;text-transform:capitalize">{dev_type}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Last seen</td>
+            <td style="color:#0F1B2D">{fmt_datetime(device.get('last_seen'))}</td></tr>
     </table>
 </div>""", unsafe_allow_html=True)
 
         with c2:
             st.markdown(f"""
-<div style="background:#FAFCFA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E8EEE8;height:100%">
-    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;
-                letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">Status</div>
+<div style="background:#F7F8FA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E4E7EC;height:100%">
+    <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">Status</div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.5rem">
         <div style="width:10px;height:10px;border-radius:50%;background:{dot_color};
                     box-shadow:0 0 5px {dot_color}88"></div>
-        <span style="font-size:0.88rem;font-weight:600;color:#1A1A1A">
+        <span style="font-size:0.88rem;font-weight:600;color:#0F1B2D">
             {"Online" if is_online else "Offline"}</span>
     </div>
-    <div style="font-size:0.78rem;color:#6B7B6B;margin-bottom:0.75rem">
+    <div style="font-size:0.78rem;color:#4E5B72;margin-bottom:0.75rem">
         Agentless — ping-monitored only.<br>
         Remote actions not available without an agent.
     </div>
@@ -324,34 +322,32 @@ def _render_mobile_managed_row(device: dict, tab_key: str = ""):
             comp_txt = "Compliant" if compliant else ("Non-compliant" if compliant is False else "Unknown")
             comp_color = "#22C55E" if compliant else ("#EF4444" if compliant is False else "#8492A6")
             st.markdown(f"""
-<div style="background:#FAFCFA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E8EEE8">
-    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;
-                letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">Managed Device</div>
+<div style="background:#F7F8FA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E4E7EC">
+    <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">Managed Device</div>
     <table style="width:100%;border-collapse:collapse;font-size:0.83rem">
-        <tr><td style="color:#6B7B6B;padding:2px 0;width:40%">Ownership</td>
-            <td style="color:#1A1A1A;text-transform:capitalize">{ownership}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Compliance</td>
+        <tr><td style="color:#4E5B72;padding:2px 0;width:40%">Ownership</td>
+            <td style="color:#0F1B2D;text-transform:capitalize">{ownership}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Compliance</td>
             <td style="color:{comp_color};font-weight:600">{comp_txt}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">OS</td>
-            <td style="color:#1A1A1A">{esc(device.get('os_name','—'))} {esc(device.get('os_version') or '')}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Vendor</td>
-            <td style="color:#1A1A1A">{esc(device.get('vendor') or 'Unknown')}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Last seen</td>
-            <td style="color:#1A1A1A">{fmt_datetime(device.get('last_seen'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">OS</td>
+            <td style="color:#0F1B2D">{esc(device.get('os_name','—'))} {esc(device.get('os_version') or '')}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Vendor</td>
+            <td style="color:#0F1B2D">{esc(device.get('vendor') or 'Unknown')}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Last seen</td>
+            <td style="color:#0F1B2D">{fmt_datetime(device.get('last_seen'))}</td></tr>
     </table>
 </div>""", unsafe_allow_html=True)
         with c2:
             st.markdown(f"""
-<div style="background:#FAFCFA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E8EEE8;height:100%">
-    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;
-                letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">Status</div>
+<div style="background:#F7F8FA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E4E7EC;height:100%">
+    <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">Status</div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.5rem">
         <div style="width:10px;height:10px;border-radius:50%;background:{dot_color};
                     box-shadow:0 0 5px {dot_color}88"></div>
-        <span style="font-size:0.88rem;font-weight:600;color:#1A1A1A">
+        <span style="font-size:0.88rem;font-weight:600;color:#0F1B2D">
             {"Online" if is_online else "Offline"}</span>
     </div>
-    <div style="font-size:0.78rem;color:#6B7B6B">
+    <div style="font-size:0.78rem;color:#4E5B72">
         Managed via Android Management API — no custom agent installed.
         Commands apply when the device next checks in.
     </div>
@@ -441,37 +437,35 @@ def _render_agent_row(device: dict, tab_key: str = "", latest_version: str = "")
 
         with d1:
             st.markdown(f"""
-<div style="background:#FAFCFA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E8EEE8">
-    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;
-                letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">System</div>
+<div style="background:#F7F8FA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E4E7EC">
+    <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">System</div>
     <table style="width:100%;border-collapse:collapse;font-size:0.83rem">
-        <tr><td style="color:#6B7B6B;padding:2px 0;width:40%">Hostname</td>
-            <td style="color:#1A1A1A;font-weight:500">{esc(device.get('hostname','—'))}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">IP</td>
-            <td style="color:#1A1A1A">{esc(device.get('ip_address','—'))}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">OS</td>
-            <td style="color:#1A1A1A">{PLATFORM_ICON_HTML.get(platform, "")} {esc(device.get('os_name') or '—')} {esc(device.get('os_version',''))}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Platform</td>
-            <td style="color:#1A1A1A">{esc(device.get('platform','—'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0;width:40%">Hostname</td>
+            <td style="color:#0F1B2D;font-weight:500">{esc(device.get('hostname','—'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">IP</td>
+            <td style="color:#0F1B2D">{esc(device.get('ip_address','—'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">OS</td>
+            <td style="color:#0F1B2D">{PLATFORM_ICON_HTML.get(platform, "")} {esc(device.get('os_name') or '—')} {esc(device.get('os_version',''))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Platform</td>
+            <td style="color:#0F1B2D">{esc(device.get('platform','—'))}</td></tr>
     </table>
 </div>""", unsafe_allow_html=True)
 
         with d2:
             st.markdown(f"""
-<div style="background:#FAFCFA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E8EEE8">
-    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;
-                letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">Hardware</div>
+<div style="background:#F7F8FA;border-radius:8px;padding:0.85rem 1rem;border:1px solid #E4E7EC">
+    <div style="font-size:0.72rem;font-weight:700;color:#4E5B72;margin-bottom:0.6rem">Hardware</div>
     <table style="width:100%;border-collapse:collapse;font-size:0.83rem">
-        <tr><td style="color:#6B7B6B;padding:2px 0;width:40%">CPU</td>
-            <td style="color:#1A1A1A;font-weight:500">{esc((device.get('cpu_model') or '—')[:28])}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Cores</td>
-            <td style="color:#1A1A1A">{device.get('cpu_cores','?')}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">RAM</td>
-            <td style="color:#1A1A1A">{device.get('ram_gb','?')} GB</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Agent</td>
-            <td style="color:#1A1A1A">v{agent_ver or '?'}{'&nbsp;<span style="background:#F59E0B;color:#FFF;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:3px">UPDATE</span>' if update_available else ''}</td></tr>
-        <tr><td style="color:#6B7B6B;padding:2px 0">Last seen</td>
-            <td style="color:#1A1A1A">{fmt_datetime(device.get('last_seen'))}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0;width:40%">CPU</td>
+            <td style="color:#0F1B2D;font-weight:500">{esc((device.get('cpu_model') or '—')[:28])}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Cores</td>
+            <td style="color:#0F1B2D">{device.get('cpu_cores','?')}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">RAM</td>
+            <td style="color:#0F1B2D">{device.get('ram_gb','?')} GB</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Agent</td>
+            <td style="color:#0F1B2D">v{agent_ver or '?'}{'&nbsp;<span style="background:#F59E0B;color:#FFF;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:3px">UPDATE</span>' if update_available else ''}</td></tr>
+        <tr><td style="color:#4E5B72;padding:2px 0">Last seen</td>
+            <td style="color:#0F1B2D">{fmt_datetime(device.get('last_seen'))}</td></tr>
     </table>
 </div>""", unsafe_allow_html=True)
 
@@ -489,12 +483,12 @@ def _render_agent_row(device: dict, tab_key: str = "", latest_version: str = "")
                     title={"text": label, "font": {"size": 11}},
                     gauge={
                         "axis": {"range": [0, 100], "tickwidth": 1,
-                                 "tickcolor": "#DDE8DD", "tickfont": {"size": 9}},
+                                 "tickcolor": "#D7DBE2", "tickfont": {"size": 9}},
                         "bar":  {"color": clr, "thickness": 0.22},
-                        "bgcolor": "#F4F6F4",
+                        "bgcolor": "#F3F4F6",
                         "borderwidth": 0,
                         "steps": [
-                            {"range": [0,  75], "color": "#F4F6F4"},
+                            {"range": [0,  75], "color": "#F3F4F6"},
                             {"range": [75, 90], "color": "#FEF3C7"},
                             {"range": [90,100], "color": "#FEE2E2"},
                         ],
@@ -587,7 +581,7 @@ def _render_agent_row(device: dict, tab_key: str = "", latest_version: str = "")
                         labels={"value": "Usage %", "collected_at": "Time",
                                 "variable": "Metric"},
                         color_discrete_map={
-                            "cpu_pct":  "#407E3C",
+                            "cpu_pct":  "#0F766E",
                             "ram_pct":  "#F59E0B",
                             "disk_pct": "#EF4444",
                         },
@@ -597,7 +591,7 @@ def _render_agent_row(device: dict, tab_key: str = "", latest_version: str = "")
                     fig2.update_layout(
                         paper_bgcolor="#FFF",
                         title=dict(text=title_text,
-                                   font=dict(size=12, color="#6B7B6B")),
+                                   font=dict(size=12, color="#4E5B72")),
                     )
                     st.plotly_chart(fig2, width='stretch', key=f"history_{tab_key}_{device.get('id')}")
 
@@ -617,9 +611,9 @@ def _empty_state(tab_name: str):
     }.get(tab_name, f"No {tab_name} devices registered. Install and run the agent on a {tab_name} machine.")
     st.markdown(
         f'<div style="text-align:center;padding:2.5rem;background:#FFF;border-radius:12px;'
-        f'border:1px solid #DDE8DD;color:#6B7B6B;margin-top:0.5rem">'
+        f'border:1px solid #D7DBE2;color:#4E5B72;margin-top:0.5rem">'
         f'<div style="font-size:2rem;margin-bottom:0.5rem">{icon_html}</div>'
-        f'<div style="font-size:0.95rem;font-weight:600;color:#1A2B1A;margin-bottom:0.3rem">No devices</div>'
+        f'<div style="font-size:0.95rem;font-weight:600;color:#0F1B2D;margin-bottom:0.3rem">No devices</div>'
         f'<div style="font-size:0.82rem">{msg}</div>'
         f'</div>',
         unsafe_allow_html=True,
@@ -633,7 +627,7 @@ for tab, name in zip(tabs, tab_names):
             _empty_state(name)
         else:
             st.markdown(
-                f'<div style="font-size:0.8rem;color:#6B7B6B;margin-bottom:0.6rem;padding:0 0.25rem">'
+                f'<div style="font-size:0.8rem;color:#4E5B72;margin-bottom:0.6rem;padding:0 0.25rem">'
                 f'Showing {len(devices)} device{"s" if len(devices) != 1 else ""}</div>',
                 unsafe_allow_html=True,
             )
@@ -651,8 +645,8 @@ st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
 
 with st.expander("+ Add Device"):
     st.markdown(
-        '<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;'
-        'color:#6B7B6B;margin-bottom:0.75rem">New Device Details — for devices that can\'t run the agent</div>',
+        '<div style="font-size:0.72rem;font-weight:700;'
+        'color:#4E5B72;margin-bottom:0.75rem">New Device Details — for devices that can\'t run the agent</div>',
         unsafe_allow_html=True,
     )
     _cust_data, _cust_err = client.list_customers(per_page=200)

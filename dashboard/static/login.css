@@ -1,49 +1,49 @@
 .stApp {
-    background: #F4F6F4 !important;
+    background: #F3F4F6 !important;
 }
 [data-testid="stForm"] {
     background: #FFFFFF;
-    border: 1px solid #DDE8DD !important;
+    border: 1px solid #D7DBE2 !important;
     border-radius: 16px !important;
     padding: 2.25rem 2.25rem 1.75rem !important;
     box-shadow: 0 8px 48px rgba(0,0,0,0.12) !important;
 }
 [data-testid="stForm"] label {
-    color: #2D5C29 !important;
+    color: #0B5A54 !important;
     font-size: 0.82rem !important;
     font-weight: 600 !important;
 }
 [data-testid="stForm"] input {
-    background: #F4F6F4 !important;
-    border: 1.5px solid #DDE8DD !important;
-    color: #1A1A1A !important;
+    background: #F3F4F6 !important;
+    border: 1.5px solid #D7DBE2 !important;
+    color: #0F1B2D !important;
     border-radius: 8px !important;
 }
 [data-testid="stForm"] input:focus {
-    border-color: #407E3C !important;
-    box-shadow: 0 0 0 3px rgba(64,126,60,0.18) !important;
+    border-color: #0F766E !important;
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.18) !important;
 }
-[data-testid="stForm"] input::placeholder { color: #9BA89B !important; }
+[data-testid="stForm"] input::placeholder { color: #66738A !important; }
 [data-testid="stFormSubmitButton"] > button {
-    background: linear-gradient(135deg, rgb(19,91,42), #407E3C) !important;
+    background: linear-gradient(135deg, rgb(19,91,42), #0F766E) !important;
     color: #FFFFFF !important;
     font-size: 0.95rem !important;
     font-weight: 600 !important;
     padding: 0.6rem 1rem !important;
     border-radius: 8px !important;
-    box-shadow: 0 4px 14px rgba(64,126,60,0.4) !important;
+    box-shadow: 0 4px 14px rgba(15,118,110,0.4) !important;
     border: none !important;
     margin-top: 0.25rem;
     width: 100% !important;
 }
 [data-testid="stFormSubmitButton"] > button:hover {
-    background: linear-gradient(135deg, #407E3C, rgb(79,173,84)) !important;
+    background: linear-gradient(135deg, #0F766E, rgb(79,173,84)) !important;
     color: #FFFFFF !important;
-    box-shadow: 0 6px 24px rgba(64,126,60,0.65) !important;
+    box-shadow: 0 6px 24px rgba(15,118,110,0.65) !important;
     transform: translateY(-1px);
 }
 .brand-title {
-    color: #1A2B1A !important;
+    color: #0F1B2D !important;
     font-size: 1.95rem !important;
     font-weight: 800 !important;
     margin: 0 !important;

@@ -10,7 +10,7 @@ _CACHE_TTL = 300  # 5 min
 _DEFAULTS = {
     "app_name":      "RMM System",
     "tagline":       "Remote Monitoring & Management",
-    "primary_color": "#407E3C",
+    "primary_color": "#0F766E",
     "logo_data":     None,
 }
 

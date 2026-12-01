@@ -19,7 +19,7 @@ _org = st.session_state.get("_org_settings", {})
 _currency = _org.get("currency", "USD")
 _curr_sym = CURRENCY_SYMBOLS.get(_currency, _currency + " ")
 
-st.markdown('<h1 style="margin:0">Billing</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Customer invoices and billing management</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Billing</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Customer invoices and billing management</p>', unsafe_allow_html=True)
 
 # ── Load customers ────────────────────────────────────────────────────────────
 from utils.cached_calls import cached_list_customers
@@ -69,16 +69,16 @@ STATUS_BADGE_COLORS = {
 if not invoices:
     st.markdown(
         '<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;'
-        'border:1px solid #DDE8DD;color:#6B7B6B">'
-        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-file-invoice" style="color:#6B7B6B"></i></div>'
-        '<div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No invoices found</div>'
+        'border:1px solid #D7DBE2;color:#4E5B72">'
+        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-file-invoice" style="color:#4E5B72"></i></div>'
+        '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No invoices found</div>'
         '<div style="font-size:0.85rem">Generate an invoice below to get started.</div>'
         '</div>',
         unsafe_allow_html=True
     )
 else:
     # Column header row
-    _HDR = "font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;padding:0.3rem 0"
+    _HDR = "font-size:0.72rem;font-weight:700;color:#4E5B72;padding:0.3rem 0"
     h0,h1,h2,h3,h4,h5,h6,h7 = st.columns([1.5, 1.8, 1.1, 1.1, 0.7, 0.8, 0.9, 2.5])
     for col, lbl in zip([h0,h1,h2,h3,h4,h5,h6,h7],
                         ["#","Customer","Period Start","Period End","Devices","Rate/Dev","Total","Actions"]):
@@ -100,13 +100,13 @@ else:
         total        = fmt_currency(inv.get('total') or 0, _currency)
 
         c0,c1,c2,c3,c4,c5,c6,c7 = st.columns([1.5, 1.8, 1.1, 1.1, 0.7, 0.8, 0.9, 2.5])
-        c0.markdown(f"<div style='font-size:0.78rem;font-family:monospace;color:#407E3C;font-weight:600'>{esc(inv_num)}</div>", unsafe_allow_html=True)
-        c1.markdown(f"<div style='font-size:0.83rem;font-weight:600;color:#1A1A1A'>{esc(cust_label)}</div>", unsafe_allow_html=True)
-        c2.markdown(f"<div style='font-size:0.8rem;color:#4A5A4A'>{period_start}</div>", unsafe_allow_html=True)
-        c3.markdown(f"<div style='font-size:0.8rem;color:#4A5A4A'>{period_end}</div>", unsafe_allow_html=True)
-        c4.markdown(f"<div style='font-size:0.83rem;color:#6B7B6B;text-align:right'>{dev_count}</div>", unsafe_allow_html=True)
-        c5.markdown(f"<div style='font-size:0.8rem;color:#6B7B6B;font-family:monospace'>{rate}</div>", unsafe_allow_html=True)
-        c6.markdown(f"<div style='font-size:0.83rem;font-weight:700;color:#1A1A1A;font-family:monospace'>{total}</div>", unsafe_allow_html=True)
+        c0.markdown(f"<div style='font-size:0.78rem;font-family:monospace;color:#0F766E;font-weight:600'>{esc(inv_num)}</div>", unsafe_allow_html=True)
+        c1.markdown(f"<div style='font-size:0.83rem;font-weight:600;color:#0F1B2D'>{esc(cust_label)}</div>", unsafe_allow_html=True)
+        c2.markdown(f"<div style='font-size:0.8rem;color:#3A475C'>{period_start}</div>", unsafe_allow_html=True)
+        c3.markdown(f"<div style='font-size:0.8rem;color:#3A475C'>{period_end}</div>", unsafe_allow_html=True)
+        c4.markdown(f"<div style='font-size:0.83rem;color:#4E5B72;text-align:right'>{dev_count}</div>", unsafe_allow_html=True)
+        c5.markdown(f"<div style='font-size:0.8rem;color:#4E5B72;font-family:monospace'>{rate}</div>", unsafe_allow_html=True)
+        c6.markdown(f"<div style='font-size:0.83rem;font-weight:700;color:#0F1B2D;font-family:monospace'>{total}</div>", unsafe_allow_html=True)
 
         with c7:
             btn_cols = st.columns(4)
@@ -144,7 +144,7 @@ else:
                         f'border:1px solid #BFDBFE;border-radius:6px;font-size:0.8rem">'
                         f'<a href="{st.session_state[pay_key]}" target="_blank" style="color:#3B82F6;font-weight:600">'
                         f'Open payment page ↗</a>'
-                        f'<span style="color:#6B7B6B;margin-left:8px">— share with client or open directly</span></div>',
+                        f'<span style="color:#4E5B72;margin-left:8px">— share with client or open directly</span></div>',
                         unsafe_allow_html=True,
                     )
             else:
@@ -164,12 +164,12 @@ else:
                 st.warning(f"Delete {total} invoice? Click Delete again to confirm.")
 
         if i < len(invoices) - 1:
-            st.markdown("<hr style='margin:0.2rem 0;border-color:#EEF2EE'>", unsafe_allow_html=True)
+            st.markdown("<hr style='margin:0.2rem 0;border-color:#ECEEF2'>", unsafe_allow_html=True)
 
 # ── Generate Invoice form ─────────────────────────────────────────────────────
 st.markdown("<div style='height:1.25rem'></div>", unsafe_allow_html=True)
 st.markdown(
-    '<div style="font-size:1rem;font-weight:700;color:#1A2B1A;margin-bottom:0.75rem">Generate Invoice</div>',
+    '<div style="font-size:1rem;font-weight:700;color:#0F1B2D;margin-bottom:0.75rem">Generate Invoice</div>',
     unsafe_allow_html=True
 )
 

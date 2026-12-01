@@ -18,7 +18,7 @@ role = me.get("role", "")
 
 st.markdown(
     '<h1 style="margin:0">IoT Sensors</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">'
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">'
     'Live readings from environmental sensors, UPS, network devices, and Raspberry Pi agents</p>',
     unsafe_allow_html=True,
 )
@@ -149,7 +149,7 @@ for tab_obj, (tab_name, sensor_types) in zip(tab_objects, SENSOR_TABS):
             df = df.sort_values("time")
 
             st.markdown(
-                f'<div style="font-size:0.82rem;font-weight:600;color:#407E3C;margin:0.8rem 0 0.2rem">'
+                f'<div style="font-size:0.82rem;font-weight:600;color:#0F766E;margin:0.8rem 0 0.2rem">'
                 f'{icon} {esc(label)} {f"({esc(unit)})" if unit else ""}</div>',
                 unsafe_allow_html=True,
             )

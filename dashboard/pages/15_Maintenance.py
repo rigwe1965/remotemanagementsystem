@@ -15,7 +15,7 @@ inject_css()
 client = require_auth()
 render_sidebar()
 
-st.markdown('<h1 style="margin:0">Maintenance</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Device maintenance and remote actions</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Maintenance</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Device maintenance and remote actions</p>', unsafe_allow_html=True)
 
 # ── Load online devices ───────────────────────────────────────────────────────
 with st.spinner("Loading devices..."):
@@ -30,9 +30,9 @@ online_devices = [d for d in all_devices if d.get("is_online")]
 if not online_devices:
     st.markdown(
         '<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;'
-        'border:1px solid #DDE8DD;color:#6B7B6B">'
-        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-wrench" style="color:#6B7B6B"></i></div>'
-        '<div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No online devices</div>'
+        'border:1px solid #D7DBE2;color:#4E5B72">'
+        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-wrench" style="color:#4E5B72"></i></div>'
+        '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No online devices</div>'
         '<div style="font-size:0.85rem">At least one device must be online to perform maintenance actions.</div>'
         '</div>',
         unsafe_allow_html=True
@@ -70,25 +70,25 @@ os_str = esc(f"{selected.get('os_name') or '—'} {selected.get('os_version') or
 
 st.markdown(
     f'<div style="background:#FFFFFF;border-radius:12px;padding:1.1rem 1.5rem;'
-    f'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1.25rem">'
+    f'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1.25rem">'
     f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:0.6rem">'
     f'<div style="width:10px;height:10px;border-radius:50%;background:#22C55E;box-shadow:0 0 6px #22C55E88;flex-shrink:0"></div>'
-    f'<span style="font-size:1rem;font-weight:700;color:#1A1A1A">{esc(selected.get("hostname","—"))}</span>'
-    f'<span style="font-size:0.8rem;color:#6B7B6B">{esc(selected.get("ip_address","—"))}</span>'
+    f'<span style="font-size:1rem;font-weight:700;color:#0F1B2D">{esc(selected.get("hostname","—"))}</span>'
+    f'<span style="font-size:0.8rem;color:#4E5B72">{esc(selected.get("ip_address","—"))}</span>'
     f'</div>'
     f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;font-size:0.82rem">'
-    f'<div><span style="color:#6B7B6B">OS</span><br><b style="color:#1A1A1A">{os_str or "—"}</b></div>'
-    f'<div><span style="color:#6B7B6B">Platform</span><br><b style="color:#1A1A1A">{esc(selected.get("platform","—"))}</b></div>'
-    f'<div><span style="color:#6B7B6B">Last Seen</span><br><b style="color:#1A1A1A">{fmt_datetime(selected.get("last_seen",""))}</b></div>'
-    f'<div><span style="color:#6B7B6B">Uptime</span><br><b style="color:#1A1A1A">{_fmt_uptime(uptime_sec)}</b></div>'
+    f'<div><span style="color:#4E5B72">OS</span><br><b style="color:#0F1B2D">{os_str or "—"}</b></div>'
+    f'<div><span style="color:#4E5B72">Platform</span><br><b style="color:#0F1B2D">{esc(selected.get("platform","—"))}</b></div>'
+    f'<div><span style="color:#4E5B72">Last Seen</span><br><b style="color:#0F1B2D">{fmt_datetime(selected.get("last_seen",""))}</b></div>'
+    f'<div><span style="color:#4E5B72">Uptime</span><br><b style="color:#0F1B2D">{_fmt_uptime(uptime_sec)}</b></div>'
     f'</div></div>',
     unsafe_allow_html=True
 )
 
 # ── Action grid ───────────────────────────────────────────────────────────────
 st.markdown(
-    '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-    'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">Actions</div>',
+    '<div style="font-size:0.75rem;font-weight:700;'
+    'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.6rem">Actions</div>',
     unsafe_allow_html=True
 )
 
@@ -183,8 +183,8 @@ if chkdsk_btn:
 # ── Maintenance log ───────────────────────────────────────────────────────────
 st.markdown("<div style='height:1.25rem'></div>", unsafe_allow_html=True)
 st.markdown(
-    '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-    'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.6rem">Recent Maintenance Runs</div>',
+    '<div style="font-size:0.75rem;font-weight:700;'
+    'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.6rem">Recent Maintenance Runs</div>',
     unsafe_allow_html=True
 )
 
@@ -192,7 +192,7 @@ runs_data, runs_err = client._get("/api/automation/runs")
 if runs_err or not runs_data:
     st.markdown(
         '<div style="background:#FFFFFF;border-radius:10px;padding:1rem 1.25rem;'
-        'border:1px solid #DDE8DD;font-size:0.83rem;color:#6B7B6B">'
+        'border:1px solid #D7DBE2;font-size:0.83rem;color:#4E5B72">'
         'No maintenance run history available. Scheduled task runs will appear here once automation profiles are configured.'
         '</div>',
         unsafe_allow_html=True
@@ -202,7 +202,7 @@ else:
     if not runs:
         st.markdown(
             '<div style="background:#FFFFFF;border-radius:10px;padding:1rem 1.25rem;'
-            'border:1px solid #DDE8DD;font-size:0.83rem;color:#6B7B6B">'
+            'border:1px solid #D7DBE2;font-size:0.83rem;color:#4E5B72">'
             'No maintenance runs recorded yet.'
             '</div>',
             unsafe_allow_html=True
@@ -233,8 +233,8 @@ else:
         for col, label in zip([h0, h1, h2, h3, h4, h5],
                                ["Profile", "Device", "Started", "Finished", "Status", ""]):
             col.markdown(
-                f"<div style='font-size:0.72rem;font-weight:700;text-transform:uppercase;"
-                f"letter-spacing:0.07em;color:#6B7B6B;padding:0.3rem 0'>{label}</div>",
+                f"<div style='font-size:0.72rem;font-weight:700;"
+                f"letter-spacing:0.07em;color:#4E5B72;padding:0.3rem 0'>{label}</div>",
                 unsafe_allow_html=True,
             )
         st.divider()
@@ -248,10 +248,10 @@ else:
             finished = fmt_datetime(run.get("finished_at") or "")
 
             c0, c1, c2, c3, c4, c5 = st.columns([2, 2, 1.5, 1.5, 1, 0.5])
-            c0.markdown(f"<div style='font-size:0.83rem;font-weight:500;color:#1A1A1A'>{profile_name}</div>", unsafe_allow_html=True)
-            c1.markdown(f"<div style='font-size:0.83rem;color:#4A5A4A'>{device_name}</div>", unsafe_allow_html=True)
-            c2.markdown(f"<div style='font-size:0.78rem;color:#6B7B6B'>{started}</div>", unsafe_allow_html=True)
-            c3.markdown(f"<div style='font-size:0.78rem;color:#6B7B6B'>{finished}</div>", unsafe_allow_html=True)
+            c0.markdown(f"<div style='font-size:0.83rem;font-weight:500;color:#0F1B2D'>{profile_name}</div>", unsafe_allow_html=True)
+            c1.markdown(f"<div style='font-size:0.83rem;color:#3A475C'>{device_name}</div>", unsafe_allow_html=True)
+            c2.markdown(f"<div style='font-size:0.78rem;color:#4E5B72'>{started}</div>", unsafe_allow_html=True)
+            c3.markdown(f"<div style='font-size:0.78rem;color:#4E5B72'>{finished}</div>", unsafe_allow_html=True)
             c4.markdown(badge(status_raw, run_color), unsafe_allow_html=True)
             if c5.button("✕", key=f"del_run_{run['id']}_{i}", help="Delete this run"):
                 _, derr = client.delete_run(run["id"])

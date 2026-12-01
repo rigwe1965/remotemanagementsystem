@@ -6,14 +6,20 @@ enableXsrfProtection = false
 enableStaticServing = true
 
 [theme]
-primaryColor = "#407E3C"
-backgroundColor = "#F4F6F4"
+primaryColor = "#0F766E"
+backgroundColor = "#F3F4F6"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1A1A1A"
-font = "sans serif"
+textColor = "#0F1B2D"
+font = "Schibsted Grotesk, sans-serif"
 
 [runner]
 fastReruns = true
 
 [browser]
 gatherUsageStats = false
+
+# The facyke.com font for Streamlit's own widgets (Streamlit 1.45+). utils/styles.py copies it from assets/ into static/ at start.
+[[theme.fontFaces]]
+family = "Schibsted Grotesk"
+url = "app/static/fonts/SchibstedGrotesk-latin-wght.woff2"
+weight = "400 900"
