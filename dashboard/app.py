@@ -2,6 +2,7 @@
 RMM Dashboard — Streamlit entrypoint & login page.
 """
 import os
+import pathlib
 import streamlit as st
 from dotenv import load_dotenv
 
@@ -13,7 +14,8 @@ _brand_early = fetch_branding_early()
 
 st.set_page_config(
     page_title=_brand_early.get("app_name", "RMM System"),
-    page_icon=":material/computer:",
+    # A local file: a ":material/..." page icon makes the browser fetch the image from fonts.gstatic.com (Google).
+    page_icon=str(pathlib.Path(__file__).parent / "assets" / "favicon.png"),
     layout="wide",
     initial_sidebar_state="expanded",
 )
