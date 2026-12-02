@@ -23,7 +23,7 @@ if role not in ("admin", "technician", "superadmin"):
 
 st.markdown(
     '<h1 style="margin:0">Remote Terminal</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">'
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">'
     'Execute shell commands on managed devices — all commands are audit-logged</p>',
     unsafe_allow_html=True,
 )
@@ -71,7 +71,7 @@ with top_l:
         st.markdown(
             f'<div style="display:flex;align-items:center;gap:10px;padding:0.5rem 0">'
             f'<span style="width:10px;height:10px;border-radius:50%;background:#22C55E;display:inline-block"></span>'
-            f'<span style="font-weight:600;color:#1A1A1A">Connected to {esc(connected_hostname)}</span>'
+            f'<span style="font-weight:600;color:#0F1B2D">Connected to {esc(connected_hostname)}</span>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -110,14 +110,14 @@ with top_r:
                 st.session_state["_term_output_buf"] = []
                 st.rerun()
 
-st.markdown("<hr style='margin:0.4rem 0;border-color:#DDE8DD'>", unsafe_allow_html=True)
+st.markdown("<hr style='margin:0.4rem 0;border-color:#D7DBE2'>", unsafe_allow_html=True)
 
 if not session_id:
     st.markdown(
         '<div style="text-align:center;padding:4rem 2rem;background:#FFFFFF;border-radius:12px;'
-        'border:1px solid #DDE8DD;color:#6B7B6B;margin-top:1rem">'
+        'border:1px solid #D7DBE2;color:#4E5B72;margin-top:1rem">'
         '<div style="font-size:2rem;margin-bottom:0.75rem">⌨️</div>'
-        '<div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No active session</div>'
+        '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No active session</div>'
         '<div style="font-size:0.85rem">Select a device above and click Connect to open a remote terminal.</div>'
         '</div>',
         unsafe_allow_html=True,
@@ -232,7 +232,7 @@ elif send_clicked and command.strip():
 
 # ── Legend ────────────────────────────────────────────────────────────────────
 st.markdown(
-    '<div style="margin-top:0.5rem;font-size:0.75rem;color:#6B7B6B;display:flex;gap:1.5rem">'
+    '<div style="margin-top:0.5rem;font-size:0.75rem;color:#4E5B72;display:flex;gap:1.5rem">'
     '<span><span style="color:#E2E8F0">■</span> stdout</span>'
     '<span><span style="color:#FF6B6B">■</span> stderr</span>'
     '<span><span style="color:#94A3B8">■</span> system</span>'

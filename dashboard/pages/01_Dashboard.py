@@ -43,12 +43,12 @@ def _body():
     a = summary["alerts"]
     t = summary["tickets"]
 
-    _title_col, _refresh_col = st.columns([8, 1])
+    _title_col, _refresh_col = st.columns([6, 1])   # wide enough for the whole 'Refresh' label
     with _title_col:
         st.markdown("""
         <div style="margin-bottom:0.25rem">
             <h1 style="margin:0">Dashboard Overview</h1>
-            <p style="color:#6B7B6B;margin:2px 0 0;font-size:0.88rem">
+            <p style="color:#4E5B72;margin:2px 0 0;font-size:0.88rem">
                 Live system health · click ⟳ to refresh
             </p>
         </div>
@@ -123,8 +123,8 @@ def _body():
     with left:
         st.markdown("""
         <div style="background:#FFF;border-radius:12px;padding:1.25rem 1.25rem 0.75rem;
-                    border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
-            <div style="font-size:0.85rem;font-weight:700;color:#1A2B1A;margin-bottom:0.25rem">
+                    border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+            <div style="font-size:0.85rem;font-weight:700;color:#0F1B2D;margin-bottom:0.25rem">
                 Device Status
             </div>
         """, unsafe_allow_html=True)
@@ -146,7 +146,7 @@ def _body():
             ))
             fig.add_annotation(
                 text=f"<b>{d['total']}</b><br><span style='font-size:9px'>devices</span>",
-                x=0.5, y=0.5, showarrow=False, font=dict(size=14, color="#1A1A1A"),
+                x=0.5, y=0.5, showarrow=False, font=dict(size=14, color="#0F1B2D"),
             )
             plotly_layout(fig, height=260)
             fig.update_layout(
@@ -163,8 +163,8 @@ def _body():
     with right:
         st.markdown("""
         <div style="background:#FFF;border-radius:12px;padding:1.25rem;
-                    border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
-            <div style="font-size:0.85rem;font-weight:700;color:#1A2B1A;margin-bottom:0.75rem">
+                    border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+            <div style="font-size:0.85rem;font-weight:700;color:#0F1B2D;margin-bottom:0.75rem">
                 Device Health Map
             </div>
         """, unsafe_allow_html=True)
@@ -174,7 +174,7 @@ def _body():
             st.warning(f"Health map unavailable: {herr}")
         elif not health:
             st.markdown("""
-            <div style="text-align:center;padding:2rem;color:#6B7B6B;font-size:0.88rem">
+            <div style="text-align:center;padding:2rem;color:#4E5B72;font-size:0.88rem">
                 No devices registered yet.<br>
                 <span style="font-size:0.8rem">Deploy the agent to see devices here.</span>
             </div>
@@ -182,20 +182,20 @@ def _body():
         else:
             st.markdown("""<style>
             section[data-testid="stMain"] button[kind="secondary"] {
-                background:#FFF !important;border:1px solid #DDE8DD !important;
+                background:#FFF !important;border:1px solid #D7DBE2 !important;
                 border-radius:10px !important;padding:0.75rem 1rem !important;
                 text-align:left !important;box-shadow:0 1px 4px rgba(0,0,0,0.04) !important;
                 height:auto !important;min-height:88px !important;width:100% !important;
-                color:#1A1A1A !important;line-height:1.5 !important;
+                color:#0F1B2D !important;line-height:1.5 !important;
                 transition:border-color 0.15s,box-shadow 0.15s !important;
             }
             section[data-testid="stMain"] button[kind="secondary"]:hover {
-                border-color:#407E3C !important;
-                box-shadow:0 4px 16px rgba(64,126,60,0.18) !important;
+                border-color:#0F766E !important;
+                box-shadow:0 4px 16px rgba(15,118,110,0.18) !important;
                 background:#F8FBF8 !important;
             }
             section[data-testid="stMain"] button[kind="secondary"] p {
-                font-size:0.82rem !important;color:#1A1A1A !important;
+                font-size:0.82rem !important;color:#0F1B2D !important;
             }
             </style>""", unsafe_allow_html=True)
 
@@ -230,8 +230,8 @@ def _body():
     with col_a:
         st.markdown("""
         <div style="background:#FFF;border-radius:12px;padding:1.25rem 1.25rem 0.75rem;
-                    border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
-            <div style="font-size:0.85rem;font-weight:700;color:#1A2B1A;margin-bottom:0.75rem">
+                    border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+            <div style="font-size:0.85rem;font-weight:700;color:#0F1B2D;margin-bottom:0.75rem">
                 Recent Alerts
             </div>
         """, unsafe_allow_html=True)
@@ -254,8 +254,8 @@ def _body():
     with col_b:
         st.markdown("""
         <div style="background:#FFF;border-radius:12px;padding:1.25rem 1.25rem 0.75rem;
-                    border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
-            <div style="font-size:0.85rem;font-weight:700;color:#1A2B1A;margin-bottom:0.75rem">
+                    border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+            <div style="font-size:0.85rem;font-weight:700;color:#0F1B2D;margin-bottom:0.75rem">
                 Activity Feed
             </div>
         """, unsafe_allow_html=True)
@@ -265,7 +265,7 @@ def _body():
             st.warning(f"Could not load activity: {ferr}")
         elif not feed:
             st.markdown("""
-            <div style="text-align:center;padding:1.5rem;color:#6B7B6B;font-size:0.88rem">
+            <div style="text-align:center;padding:1.5rem;color:#4E5B72;font-size:0.88rem">
                 No recent activity logged.
             </div>
             """, unsafe_allow_html=True)
@@ -279,9 +279,9 @@ def _body():
     st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
     st.markdown(
         '<div style="background:#FFF;border-radius:12px;padding:1.25rem;'
-        'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05)">'
-        '<div style="font-size:0.85rem;font-weight:700;color:#1A2B1A;margin-bottom:0.75rem">'
-        '⚡ Live Events <span style="font-size:0.7rem;font-weight:400;color:#6B7B6B;margin-left:6px">'
+        'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05)">'
+        '<div style="font-size:0.85rem;font-weight:700;color:#0F1B2D;margin-bottom:0.75rem">'
+        '⚡ Live Events <span style="font-size:0.7rem;font-weight:400;color:#4E5B72;margin-left:6px">'
         '— last 20 system events (auto-refreshes every 30s)</span></div>',
         unsafe_allow_html=True,
     )
@@ -299,7 +299,7 @@ def _body():
 
     if _ev_err or not _events:
         st.markdown(
-            '<div style="text-align:center;padding:1.5rem;color:#6B7B6B;font-size:0.85rem">'
+            '<div style="text-align:center;padding:1.5rem;color:#4E5B72;font-size:0.85rem">'
             + ("No recent events. Redis may be unavailable." if _ev_err else "No events yet — events appear here in real time.")
             + "</div>",
             unsafe_allow_html=True,
@@ -310,7 +310,7 @@ def _body():
             ev_type = ev.get("type", "")
             ev_data = ev.get("data", {})
             ev_ts = (ev.get("ts") or "")[:19].replace("T", " ")
-            icon, color = _EVENT_ICONS.get(ev_type, ("ℹ️", "#6B7B6B"))
+            icon, color = _EVENT_ICONS.get(ev_type, ("ℹ️", "#4E5B72"))
 
             if ev_type == "device_online":
                 msg = f"{esc(ev_data.get('hostname','?'))} came online"
@@ -329,7 +329,7 @@ def _body():
                 f'<div style="display:flex;align-items:center;gap:10px;padding:0.35rem 0;'
                 f'border-bottom:1px solid #F0F4F0">'
                 f'<span style="font-size:1rem">{icon}</span>'
-                f'<span style="flex:1;font-size:0.82rem;color:#1A1A1A">{msg}</span>'
+                f'<span style="flex:1;font-size:0.82rem;color:#0F1B2D">{msg}</span>'
                 f'<span style="font-size:0.72rem;color:#8492A6;white-space:nowrap">{ev_ts} UTC</span>'
                 f'</div>'
             )

@@ -9,12 +9,12 @@ from utils.sanitize import esc
 st.set_page_config(page_title="OS Patches — RMM", layout="wide")
 inject_css()
 
-st.markdown('<h1 style="margin:0">OS Patch Management</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Windows Update deployment and compliance</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">OS Patch Management</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Windows Update deployment and compliance</p>', unsafe_allow_html=True)
 
 client = require_auth()
 render_sidebar()
 
-CARD = "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+CARD = "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 
 # Stat cards row — always visible at top
 summary, summary_err = client.get_patch_summary()
@@ -41,13 +41,13 @@ PATCH_TYPE_COLORS = {
     "definition": "#3B82F6",
     "rollup":     "#8B5CF6",
     "feature":    BRAND["primary"],
-    "driver":     "#6B7B6B",
+    "driver":     "#4E5B72",
     "update":     BRAND["info"],
 }
 
 def patch_type_badge(patch_type: str) -> str:
     t = (patch_type or "update").lower()
-    color = PATCH_TYPE_COLORS.get(t, "#6B7B6B")
+    color = PATCH_TYPE_COLORS.get(t, "#4E5B72")
     return badge(t, color)
 
 tab1, tab2, tab3 = st.tabs(["Pending Patches", "Patch History", "Policies"])
@@ -59,7 +59,7 @@ with tab1:
     elif not pending:
         st.success("No pending patches — all devices are up to date.")
     else:
-        st.markdown(f'<div style="font-size:0.82rem;color:#6B7B6B;margin-bottom:0.75rem">{len(pending)} patch(es) awaiting approval</div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="font-size:0.82rem;color:#4E5B72;margin-bottom:0.75rem">{len(pending)} patch(es) awaiting approval</div>', unsafe_allow_html=True)
 
         selected_ids = []
         for patch in pending:
@@ -73,10 +73,10 @@ with tab1:
             with col_info:
                 row_html = (
                     f'<div style="{CARD};padding:0.75rem 1.1rem;margin-bottom:0.4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap">'
-                    f'<span style="font-weight:600;font-size:0.9rem;color:#1A1A1A;flex:1;min-width:200px">{esc(patch["patch_name"])}</span>'
+                    f'<span style="font-weight:600;font-size:0.9rem;color:#0F1B2D;flex:1;min-width:200px">{esc(patch["patch_name"])}</span>'
                     f'{patch_type_badge(ptype)}'
-                    f'<span style="font-size:0.8rem;color:#6B7B6B;white-space:nowrap">KB{kb}</span>'
-                    f'<span style="font-size:0.8rem;color:#6B7B6B;white-space:nowrap">Device: <b style="color:#1A1A1A">{device_label}</b></span>'
+                    f'<span style="font-size:0.8rem;color:#4E5B72;white-space:nowrap">KB{kb}</span>'
+                    f'<span style="font-size:0.8rem;color:#4E5B72;white-space:nowrap">Device: <b style="color:#0F1B2D">{device_label}</b></span>'
                     f'</div>'
                 )
                 st.markdown(row_html, unsafe_allow_html=True)
@@ -104,9 +104,9 @@ with tab2:
             st.info("No patch history yet.")
         else:
             # Table header
-            hdr_style = "background:#1A2B1A;color:#FFFFFF;padding:0.55rem 1rem;font-size:0.75rem;font-weight:700;letter-spacing:0.06em"
+            hdr_style = "background:#0F1B2D;color:#FFFFFF;padding:0.55rem 1rem;font-size:0.75rem;font-weight:700;letter-spacing:0.06em"
             st.markdown(
-                f'<div style="border-radius:10px 10px 0 0;overflow:hidden;border:1px solid #DDE8DD">'
+                f'<div style="border-radius:10px 10px 0 0;overflow:hidden;border:1px solid #D7DBE2">'
                 f'<div style="display:grid;grid-template-columns:3fr 1.2fr 1fr 2fr 1.5fr;{hdr_style}">'
                 f'<span>PATCH NAME</span><span>TYPE</span><span>STATUS</span><span>DEVICE</span><span>DATE</span>'
                 f'</div>',
@@ -115,18 +115,18 @@ with tab2:
             for i, p in enumerate(patches):
                 ptype = p.get("patch_type", "update")
                 pstatus = p.get("status", "—")
-                status_color = {"deployed": BRAND["success"], "approved": BRAND["info"], "pending": BRAND["warning"], "failed": BRAND["danger"]}.get(pstatus.lower(), "#6B7B6B")
+                status_color = {"deployed": BRAND["success"], "approved": BRAND["info"], "pending": BRAND["warning"], "failed": BRAND["danger"]}.get(pstatus.lower(), "#4E5B72")
                 device_label = esc(p.get("device_hostname") or p.get("device_id", "—")[:8])
                 date_val = fmt_datetime(p.get("deployed_at") or p.get("created_at"))
-                row_bg = "#FFFFFF" if i % 2 == 0 else "#FAFCFA"
-                cell_style = f"background:{row_bg};padding:0.6rem 1rem;font-size:0.83rem;border-bottom:1px solid #EEF2EE"
+                row_bg = "#FFFFFF" if i % 2 == 0 else "#F7F8FA"
+                cell_style = f"background:{row_bg};padding:0.6rem 1rem;font-size:0.83rem;border-bottom:1px solid #ECEEF2"
                 st.markdown(
                     f'<div style="display:grid;grid-template-columns:3fr 1.2fr 1fr 2fr 1.5fr;{cell_style}">'
-                    f'<span style="font-weight:500;color:#1A1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(p["patch_name"])}</span>'
+                    f'<span style="font-weight:500;color:#0F1B2D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(p["patch_name"])}</span>'
                     f'<span>{patch_type_badge(ptype)}</span>'
                     f'<span style="color:{status_color};font-weight:600;font-size:0.78rem">{pstatus.upper()}</span>'
-                    f'<span style="color:#6B7B6B">{device_label}</span>'
-                    f'<span style="color:#6B7B6B">{date_val}</span>'
+                    f'<span style="color:#4E5B72">{device_label}</span>'
+                    f'<span style="color:#4E5B72">{date_val}</span>'
                     f'</div>',
                     unsafe_allow_html=True
                 )
@@ -137,8 +137,8 @@ with tab3:
         f'<div style="{CARD}">'
         f'<div style="display:flex;align-items:center;gap:0.75rem">'
         f'<span style="font-size:1.5rem"><i class="fa-solid fa-gear"></i></span>'
-        f'<div><div style="font-weight:600;color:#1A1A1A;font-size:0.95rem">Patch Policies</div>'
-        f'<div style="color:#6B7B6B;font-size:0.83rem;margin-top:2px">Configure granular patch approval policies, maintenance windows, and exclusions via Automation Profiles.</div>'
+        f'<div><div style="font-weight:600;color:#0F1B2D;font-size:0.95rem">Patch Policies</div>'
+        f'<div style="color:#4E5B72;font-size:0.83rem;margin-top:2px">Configure granular patch approval policies, maintenance windows, and exclusions via Automation Profiles.</div>'
         f'</div></div>'
         f'</div>',
         unsafe_allow_html=True

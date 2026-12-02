@@ -10,12 +10,12 @@ from utils.sanitize import esc
 st.set_page_config(page_title="Scripts — RMM", layout="wide")
 inject_css()
 
-st.markdown('<h1 style="margin:0">Scripts</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Script library and execution</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Scripts</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Script library and execution</p>', unsafe_allow_html=True)
 
 client = require_auth()
 render_sidebar()
 
-CARD = "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+CARD = "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 
 # Script type → badge color
 FTYPE_COLORS = {
@@ -27,7 +27,7 @@ FTYPE_COLORS = {
 
 def ftype_badge(file_type: str) -> str:
     ft = (file_type or "").lower()
-    color = FTYPE_COLORS.get(ft, "#6B7B6B")
+    color = FTYPE_COLORS.get(ft, "#4E5B72")
     return badge(ft, color)
 
 tab1, tab2, tab3 = st.tabs(["Library", "Upload", "Run History"])
@@ -51,7 +51,7 @@ with tab1:
             q = search.lower()
             scripts = [s for s in scripts if q in s["name"].lower() or q in (s.get("description") or "").lower()]
 
-        st.markdown(f'<div style="font-size:0.82rem;color:#6B7B6B;margin-bottom:0.5rem">{len(scripts)} script(s)</div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="font-size:0.82rem;color:#4E5B72;margin-bottom:0.5rem">{len(scripts)} script(s)</div>', unsafe_allow_html=True)
 
         if not scripts:
             st.info("No scripts found.")
@@ -67,14 +67,14 @@ with tab1:
                     meta_html = (
                         f'<div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem">'
                         f'{ft_badge_html}'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">OS: <b style="color:#1A1A1A">{esc(script.get("os_target","—"))}</b></span>'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">Created: <b style="color:#1A1A1A">{fmt_datetime(script.get("created_at",""))}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">OS: <b style="color:#0F1B2D">{esc(script.get("os_target","—"))}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">Created: <b style="color:#0F1B2D">{fmt_datetime(script.get("created_at",""))}</b></span>'
                         f'</div>'
                     )
                     st.markdown(meta_html, unsafe_allow_html=True)
 
                     desc = esc(script.get("description")).replace("\n", "<br>") or "—"
-                    st.markdown(f'<div style="font-size:0.88rem;color:#1A1A1A;margin-bottom:0.75rem"><b>Description:</b> {desc}</div>', unsafe_allow_html=True)
+                    st.markdown(f'<div style="font-size:0.88rem;color:#0F1B2D;margin-bottom:0.75rem"><b>Description:</b> {desc}</div>', unsafe_allow_html=True)
 
                     # Device selector + run controls
                     col_dev, col_to, col_run = st.columns([4, 2, 1])
@@ -109,7 +109,7 @@ with tab1:
                             st.code(script["content"], language=ft if ft in ("python", "ps1", "bat", "sh") else "text")
 
 with tab2:
-    st.markdown(f'<div style="{CARD}"><div style="font-weight:700;font-size:1rem;color:#1A1A1A;margin-bottom:1rem">Upload New Script</div>', unsafe_allow_html=True)
+    st.markdown(f'<div style="{CARD}"><div style="font-weight:700;font-size:1rem;color:#0F1B2D;margin-bottom:1rem">Upload New Script</div>', unsafe_allow_html=True)
     with st.form("upload_script"):
         col_name, col_type = st.columns([3, 1])
         with col_name:
@@ -167,7 +167,7 @@ with tab3:
             for run in runs:
                 status = run.get("status", "queued")
                 icon = STATUS_ICONS.get(status, "[?]")
-                status_color = STATUS_COLORS_RUN.get(status, "#6B7B6B")
+                status_color = STATUS_COLORS_RUN.get(status, "#4E5B72")
                 script_name = run.get("script_name") or f'script:{run.get("script_id","")[:8]}'
                 hostname = run.get("device_hostname") or run.get("device_id", "")[:8]
                 # Truncate hostname to 20 chars
@@ -194,18 +194,18 @@ with tab3:
                     # Summary row
                     summary_html = (
                         f'<div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:0.75rem">'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">Status: <b style="color:{status_color}">{status.upper()}</b></span>'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">Device: <b style="color:#1A1A1A">{esc(hostname)}</b></span>'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">Duration: <b style="color:#1A1A1A">{duration}</b></span>'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">Exit code: <b style="color:#1A1A1A">{run.get("exit_code", "—")}</b></span>'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">Started: <b style="color:#1A1A1A">{fmt_datetime(started)}</b></span>'
-                        f'<span style="font-size:0.82rem;color:#6B7B6B">Completed: <b style="color:#1A1A1A">{fmt_datetime(completed)}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">Status: <b style="color:{status_color}">{status.upper()}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">Device: <b style="color:#0F1B2D">{esc(hostname)}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">Duration: <b style="color:#0F1B2D">{duration}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">Exit code: <b style="color:#0F1B2D">{run.get("exit_code", "—")}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">Started: <b style="color:#0F1B2D">{fmt_datetime(started)}</b></span>'
+                        f'<span style="font-size:0.82rem;color:#4E5B72">Completed: <b style="color:#0F1B2D">{fmt_datetime(completed)}</b></span>'
                         f'</div>'
                     )
                     st.markdown(summary_html, unsafe_allow_html=True)
 
                     if run.get("stdout"):
-                        st.markdown('<span style="font-size:0.82rem;font-weight:600;color:#1A1A1A">stdout</span>', unsafe_allow_html=True)
+                        st.markdown('<span style="font-size:0.82rem;font-weight:600;color:#0F1B2D">stdout</span>', unsafe_allow_html=True)
                         st.code(run["stdout"], language="text")
                     if run.get("stderr"):
                         st.markdown('<span style="font-size:0.82rem;font-weight:600;color:#EF4444">stderr</span>', unsafe_allow_html=True)

@@ -16,7 +16,7 @@ from reportlab.platypus import (
 )
 
 # ── Brand colours ──────────────────────────────────────────────────────────────
-GREEN       = colors.HexColor("#407E3C")
+GREEN       = colors.HexColor("#0F766E")  # brand accent (teal since 2026-12)
 GREEN_LIGHT = colors.HexColor("#EEF7ED")
 DARK        = colors.HexColor("#1A2B1A")
 MID         = colors.HexColor("#4A5A4A")

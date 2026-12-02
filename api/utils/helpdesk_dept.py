@@ -6,7 +6,7 @@ in ticket routing (client-submitted tickets auto-assigned to this dept).
 from datetime import datetime, timezone
 
 HELPDESK_NAME = "Help Desk"
-HELPDESK_COLOR = "#407E3C"
+HELPDESK_COLOR = "#0F766E"
 
 
 def ensure_helpdesk_department():

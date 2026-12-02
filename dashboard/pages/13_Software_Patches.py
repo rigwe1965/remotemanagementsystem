@@ -27,7 +27,7 @@ inject_css()
 client = require_auth()
 render_sidebar()
 
-st.markdown('<h1 style="margin:0">Software Patches</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Installed software and update management</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Software Patches</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Installed software and update management</p>', unsafe_allow_html=True)
 
 # ── Load devices (online only) ────────────────────────────────────────────────
 with st.spinner("Loading devices..."):
@@ -42,9 +42,9 @@ online_devices = [d for d in all_devices if d.get("is_online") and not d.get("is
 if not online_devices:
     st.markdown(
         '<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;'
-        'border:1px solid #DDE8DD;color:#6B7B6B">'
-        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-desktop" style="color:#6B7B6B"></i></div>'
-        '<div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No online devices</div>'
+        'border:1px solid #D7DBE2;color:#4E5B72">'
+        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-desktop" style="color:#4E5B72"></i></div>'
+        '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No online devices</div>'
         '<div style="font-size:0.85rem">At least one device must be online to view software.</div>'
         '</div>',
         unsafe_allow_html=True
@@ -57,12 +57,12 @@ left_col, right_col = st.columns([1, 2.5])
 with left_col:
     st.markdown(
         '<div style="background:#FFFFFF;border-radius:12px;padding:1rem 1.2rem;'
-        'border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05)">',
+        'border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05)">',
         unsafe_allow_html=True
     )
-    st.markdown('<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.5rem">Online Devices</div>', unsafe_allow_html=True)
+    st.markdown('<div style="font-size:0.75rem;font-weight:700;color:#4E5B72;margin-bottom:0.5rem">Online Devices</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div style="font-size:0.78rem;color:#6B7B6B;background:#F5F8F5;border-left:3px solid #407E3C;'
+        '<div style="font-size:0.78rem;color:#4E5B72;background:#F5F8F5;border-left:3px solid #0F766E;'
         'border-radius:4px;padding:0.5rem 0.75rem;margin-bottom:0.75rem">'
         '<i class="fa-solid fa-triangle-exclamation"></i> Only agent-managed devices appear here. Mobile, agentless, and network-discovered devices '
         '(Android, iOS, etc.) cannot report installed software — they have no local agent to query.'
@@ -78,9 +78,9 @@ with left_col:
         ip = esc(selected_device.get("ip_address")) or "—"
         os_name = esc(selected_device.get("os_name")) or "—"
         st.markdown(
-            f'<div style="margin-top:0.75rem;font-size:0.8rem;color:#6B7B6B;line-height:1.7">'
-            f'<div><span style="color:#6B7B6B">IP: </span><b style="color:#1A1A1A">{ip}</b></div>'
-            f'<div><span style="color:#6B7B6B">OS: </span><b style="color:#1A1A1A">{os_name}</b></div>'
+            f'<div style="margin-top:0.75rem;font-size:0.8rem;color:#4E5B72;line-height:1.7">'
+            f'<div><span style="color:#4E5B72">IP: </span><b style="color:#0F1B2D">{ip}</b></div>'
+            f'<div><span style="color:#4E5B72">OS: </span><b style="color:#0F1B2D">{os_name}</b></div>'
             f'</div>',
             unsafe_allow_html=True
         )
@@ -133,9 +133,9 @@ with right_col:
         if not sw_list:
             st.markdown(
                 '<div style="text-align:center;padding:2rem;background:#FFFFFF;border-radius:12px;'
-                'border:1px solid #DDE8DD;color:#6B7B6B">'
-                '<div style="font-size:1.75rem;margin-bottom:0.5rem"><i class="fa-solid fa-magnifying-glass" style="color:#6B7B6B"></i></div>'
-                '<div style="font-size:0.9rem;font-weight:600;color:#1A2B1A;margin-bottom:0.3rem">No packages found</div>'
+                'border:1px solid #D7DBE2;color:#4E5B72">'
+                '<div style="font-size:1.75rem;margin-bottom:0.5rem"><i class="fa-solid fa-magnifying-glass" style="color:#4E5B72"></i></div>'
+                '<div style="font-size:0.9rem;font-weight:600;color:#0F1B2D;margin-bottom:0.3rem">No packages found</div>'
                 '<div style="font-size:0.8rem">No software data available for this device.</div>'
                 '</div>',
                 unsafe_allow_html=True
@@ -143,23 +143,23 @@ with right_col:
         else:
             rows = ""
             for i, sw in enumerate(sw_list):
-                bg = "#FFFFFF" if i % 2 == 0 else "#FAFCFA"
+                bg = "#FFFFFF" if i % 2 == 0 else "#F7F8FA"
                 name      = html_mod.escape(_clean(sw.get("name")      or ""))
                 version   = html_mod.escape(_clean(sw.get("version")   or ""))
                 publisher = html_mod.escape(_clean(sw.get("publisher") or ""))
                 rows += (
                     f'<tr style="background:{bg}">'
-                    f'<td style="padding:6px 12px;font-size:13px;color:#1A1A1A;border-bottom:1px solid #EEF2EE">{name}</td>'
-                    f'<td style="padding:6px 12px;font-size:12px;color:#6B7B6B;font-family:monospace;border-bottom:1px solid #EEF2EE">{version}</td>'
-                    f'<td style="padding:6px 12px;font-size:13px;color:#4A5A4A;border-bottom:1px solid #EEF2EE">{publisher}</td>'
+                    f'<td style="padding:6px 12px;font-size:13px;color:#0F1B2D;border-bottom:1px solid #ECEEF2">{name}</td>'
+                    f'<td style="padding:6px 12px;font-size:12px;color:#4E5B72;font-family:monospace;border-bottom:1px solid #ECEEF2">{version}</td>'
+                    f'<td style="padding:6px 12px;font-size:13px;color:#3A475C;border-bottom:1px solid #ECEEF2">{publisher}</td>'
                     f'</tr>'
                 )
             table_html = (
                 '<table style="width:100%;border-collapse:collapse">'
-                '<thead><tr style="background:#F4F6F4">'
-                '<th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;border-bottom:2px solid #DDE8DD">Name</th>'
-                '<th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;border-bottom:2px solid #DDE8DD">Version</th>'
-                '<th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B;border-bottom:2px solid #DDE8DD">Publisher</th>'
+                '<thead><tr style="background:#F3F4F6">'
+                '<th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#4E5B72;border-bottom:2px solid #D7DBE2">Name</th>'
+                '<th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#4E5B72;border-bottom:2px solid #D7DBE2">Version</th>'
+                '<th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#4E5B72;border-bottom:2px solid #D7DBE2">Publisher</th>'
                 f'</tr></thead><tbody>{rows}</tbody></table>'
             )
             st.markdown(table_html, unsafe_allow_html=True)

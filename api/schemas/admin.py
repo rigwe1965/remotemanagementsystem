@@ -35,7 +35,7 @@ class DepartmentCreateSchema(Schema):
 
     name = fields.String(required=True, validate=validate.Length(min=1, max=100))
     description = fields.String(load_default=None, allow_none=True)
-    color = fields.String(load_default="#407E3C", validate=validate.Length(equal=7))
+    color = fields.String(load_default="#0F766E", validate=validate.Length(equal=7))
 
 
 class DepartmentUpdateSchema(Schema):

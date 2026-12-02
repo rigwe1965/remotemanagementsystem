@@ -26,7 +26,7 @@ if _role not in ("admin", "superadmin", "technician"):
 
 st.markdown(
     '<h1 style="margin:0">Mobile Enrollment</h1>'
-    '<p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">'
+    '<p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">'
     'Manage phones on the WiFi network without installing a custom agent — real '
     'lock/wipe/lost-mode actions via Google\'s Android Management API</p>',
     unsafe_allow_html=True,
@@ -34,7 +34,7 @@ st.markdown(
 
 CARD = (
     "background:#FFFFFF;border-radius:12px;padding:1.2rem 1.5rem;"
-    "border:1px solid #DDE8DD;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
+    "border:1px solid #D7DBE2;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:1rem"
 )
 
 tab_android, tab_ios = st.tabs(["Android", "iOS"])
@@ -46,7 +46,7 @@ with tab_android:
     st.markdown(f'<div style="{CARD}">', unsafe_allow_html=True)
     st.markdown("##### Integrations")
     st.markdown(
-        "<p style='color:#6B7B6B;font-size:0.82rem'>Each integration is a Google Cloud project + "
+        "<p style='color:#4E5B72;font-size:0.82rem'>Each integration is a Google Cloud project + "
         "service account bound to one Android Enterprise. Setup steps (done once, outside this "
         "dashboard): create/select a GCP project, enable the Android Management API, create a "
         "service account and download its JSON key.</p>",
@@ -176,7 +176,7 @@ with tab_android:
                 qr = qrcode.QRCode(box_size=6, border=2)
                 qr.add_data(pending["qr_code_json"])
                 qr.make(fit=True)
-                img = qr.make_image(fill_color="#0F1B10", back_color="#FFFFFF")
+                img = qr.make_image(fill_color="#0F1B2D", back_color="#FFFFFF")
                 buf = io.BytesIO()
                 img.save(buf, format="PNG")
                 buf.seek(0)

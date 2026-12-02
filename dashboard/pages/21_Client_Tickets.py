@@ -24,14 +24,14 @@ _TABLE_CSS = """
 .bp-critical{background:#FEE2E2;color:#DC2626}
 .bp-high{background:#FEF3C7;color:#D97706}
 .bp-medium{background:#DBEAFE;color:#2563EB}
-.bp-low{background:#F3F4F6;color:#6B7B6B}
+.bp-low{background:#F3F4F6;color:#4E5B72}
 .bs{display:inline-block;border-radius:20px;padding:2px 9px;font-size:0.72rem;font-weight:700;white-space:nowrap;line-height:1.7}
 .bs-open{background:#FEE2E2;color:#DC2626}
 .bs-in_progress{background:#FEF3C7;color:#D97706}
 .bs-resolved{background:#DCFCE7;color:#16A34A}
-.bs-closed{background:#F3F4F6;color:#6B7B6B}
-.tbl-sep{border:none;border-top:2px solid #407E3C;margin:4px 0 6px}
-.tbl-row-sep{border:none;border-top:1px solid #EEF2EE;margin:2px 0}
+.bs-closed{background:#F3F4F6;color:#4E5B72}
+.tbl-sep{border:none;border-top:2px solid #0F766E;margin:4px 0 6px}
+.tbl-row-sep{border:none;border-top:1px solid #ECEEF2;margin:2px 0}
 </style>
 """
 
@@ -57,11 +57,11 @@ hdr_c, signout_c = st.columns([8, 1])
 with hdr_c:
     st.markdown(
         '<div style="display:flex;align-items:baseline;gap:0.75rem;'
-        'border-bottom:2px solid #407E3C;padding-bottom:0.6rem;margin-bottom:1.25rem">'
-        '<span style="font-size:1.4rem;font-weight:800;color:#407E3C">Support Portal</span>'
-        '<span style="font-size:0.8rem;color:#6B7B6B">Submit and track your tickets</span>'
+        'border-bottom:2px solid #0F766E;padding-bottom:0.6rem;margin-bottom:1.25rem">'
+        '<span style="font-size:1.4rem;font-weight:800;color:#0F766E">Support Portal</span>'
+        '<span style="font-size:0.8rem;color:#4E5B72">Submit and track your tickets</span>'
         f'<span style="font-size:0.8rem;color:#9CA3AF;margin-left:auto">'
-        f'Logged in as <b style="color:#1A1A1A">{esc(my_name)}</b></span>'
+        f'Logged in as <b style="color:#0F1B2D">{esc(my_name)}</b></span>'
         "</div>",
         unsafe_allow_html=True,
     )
@@ -99,8 +99,8 @@ with st.expander("+ Enroll My Phone", expanded=False):
         st.info("Your provider hasn't set up mobile device management yet.")
     else:
         st.markdown(
-            f"<div style='background:#F8FAF8;border:1px solid #DDE8DD;border-radius:8px;"
-            f"padding:0.75rem 1rem;font-size:0.82rem;color:#3A4A3A;margin-bottom:0.75rem'>"
+            f"<div style='background:#F7F8FA;border:1px solid #D7DBE2;border-radius:8px;"
+            f"padding:0.75rem 1rem;font-size:0.82rem;color:#3A475C;margin-bottom:0.75rem'>"
             f"{_MDM_CONSENT_TEXT}</div>",
             unsafe_allow_html=True,
         )
@@ -126,7 +126,7 @@ with st.expander("+ Enroll My Phone", expanded=False):
                 qr = qrcode.QRCode(box_size=6, border=2)
                 qr.add_data(pending["qr_code_json"])
                 qr.make(fit=True)
-                img = qr.make_image(fill_color="#0F1B10", back_color="#FFFFFF")
+                img = qr.make_image(fill_color="#0F1B2D", back_color="#FFFFFF")
                 buf = io.BytesIO()
                 img.save(buf, format="PNG")
                 buf.seek(0)
@@ -138,7 +138,7 @@ with st.expander("+ Enroll My Phone", expanded=False):
 # ── Filter bar ────────────────────────────────────────────────────────────────
 st.markdown(
     '<div style="background:#FFF;border-radius:10px;padding:0.9rem 1.1rem;'
-    'border:1px solid #DDE8DD;margin-bottom:1rem">',
+    'border:1px solid #D7DBE2;margin-bottom:1rem">',
     unsafe_allow_html=True,
 )
 ff1, ff2 = st.columns([3, 1.5])
@@ -173,8 +173,8 @@ st.caption(f"{len(tickets)} ticket{'s' if len(tickets) != 1 else ''}")
 if not tickets:
     st.markdown(
         '<div style="background:#FFFFFF;border-radius:12px;padding:2.5rem 1.5rem;'
-        'border:1px solid #DDE8DD;text-align:center;margin-top:1rem">'
-        '<div style="font-size:0.95rem;font-weight:600;color:#6B7B6B">No tickets yet</div>'
+        'border:1px solid #D7DBE2;text-align:center;margin-top:1rem">'
+        '<div style="font-size:0.95rem;font-weight:600;color:#4E5B72">No tickets yet</div>'
         '<div style="font-size:0.82rem;color:#9CA3AF;margin-top:0.25rem">'
         'Use "Submit New Ticket" above to report an issue.</div>'
         "</div>",
@@ -188,8 +188,8 @@ for i, lbl in enumerate(_COL_HDR):
     with hcols[i]:
         if lbl:
             st.markdown(
-                f'<span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;'
-                f'letter-spacing:0.05em;color:#4B6349">{lbl}</span>',
+                f'<span style="font-size:0.72rem;font-weight:700;'
+                f'letter-spacing:0.05em;color:#4E5B72">{lbl}</span>',
                 unsafe_allow_html=True,
             )
 
@@ -206,12 +206,12 @@ for t in tickets:
     rcols = st.columns(_COL_W)
     with rcols[0]:
         st.markdown(
-            f'<span style="font-size:0.8rem;color:#6B7B6B;font-weight:600">#{str(tid)[:8]}</span>',
+            f'<span style="font-size:0.8rem;color:#4E5B72;font-weight:600">#{str(tid)[:8]}</span>',
             unsafe_allow_html=True,
         )
     with rcols[1]:
         st.markdown(
-            f'<span style="font-size:0.84rem;color:#1A1A1A;font-weight:500">'
+            f'<span style="font-size:0.84rem;color:#0F1B2D;font-weight:500">'
             f'{esc(t.get("title", "Untitled"))}</span>',
             unsafe_allow_html=True,
         )

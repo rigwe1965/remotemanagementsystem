@@ -24,7 +24,7 @@ _CHAT_CSS = """
     background: rgba(20, 35, 20, 0.55);
     border-radius: 8px;
     margin-bottom: 2px;
-    border: 1px solid rgba(64,126,60,0.15);
+    border: 1px solid rgba(15,118,110,0.15);
 }
 [data-testid="stSidebar"] [data-testid="stChatMessageContent"] p {
     font-size: 0.78rem;
@@ -82,7 +82,7 @@ def render_ai_assistant(page_name: str = "Overview", context: dict = None) -> No
 
     with st.sidebar:
         st.markdown(
-            '<div style="border-top:1px solid #1A2E1A;margin:0.4rem 0 0.35rem"></div>',
+            '<div style="border-top:1px solid #26324B;margin:0.4rem 0 0.35rem"></div>',
             unsafe_allow_html=True,
         )
 
@@ -114,7 +114,7 @@ def render_ai_assistant(page_name: str = "Overview", context: dict = None) -> No
 
         # ── Persistent disclaimer ──────────────────────────────────────────────
         st.markdown(
-            '<div style="font-size:0.65rem;color:#8a9a8a;text-align:center;'
+            '<div style="font-size:0.65rem;color:#8A95A8;text-align:center;'
             'padding:0.1rem 0 0.25rem;line-height:1.3;letter-spacing:0.01em">'
             'AI may make mistakes — verify before acting</div>',
             unsafe_allow_html=True,
@@ -134,14 +134,14 @@ def render_ai_assistant(page_name: str = "Overview", context: dict = None) -> No
                         st.markdown(msg["content"])
                         if msg.get("ts"):
                             st.markdown(
-                                f'<div style="font-size:0.6rem;color:#556655;'
+                                f'<div style="font-size:0.6rem;color:#4E5B72;'
                                 f'margin-top:2px">{msg["ts"]}</div>',
                                 unsafe_allow_html=True,
                             )
         else:
             st.markdown(
-                '<div style="color:#5a7a5a;font-size:0.75rem;text-align:center;'
-                'padding:0.8rem 0 0.5rem;border:1px dashed #1a3a1a;border-radius:8px;'
+                '<div style="color:#4E5B72;font-size:0.75rem;text-align:center;'
+                'padding:0.8rem 0 0.5rem;border:1px dashed #1A2740;border-radius:8px;'
                 'margin:0.25rem 0">Ask me anything about this page</div>',
                 unsafe_allow_html=True,
             )
@@ -184,8 +184,8 @@ def render_ai_assistant(page_name: str = "Overview", context: dict = None) -> No
         suggested = st.session_state.get("_ai_suggested", [])
         if suggested:
             st.markdown(
-                '<div style="font-size:0.63rem;color:#5a8a5a;padding:0.15rem 0 0.08rem;'
-                'font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Suggestions</div>',
+                '<div style="font-size:0.63rem;color:#5B6B84;padding:0.15rem 0 0.08rem;'
+                'font-weight:700;">Suggestions</div>',
                 unsafe_allow_html=True,
             )
             for i, action in enumerate(suggested[:3]):

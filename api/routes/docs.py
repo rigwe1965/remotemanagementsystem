@@ -12,7 +12,7 @@ _SWAGGER_UI_HTML = """<!DOCTYPE html>
   <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"/>
   <style>
     body { margin: 0; }
-    .topbar { background-color: #407E3C !important; }
+    .topbar { background-color: #0F766E !important; }
     .topbar-wrapper img { display: none; }
     .topbar-wrapper::before {
       content: "RMM Platform API";

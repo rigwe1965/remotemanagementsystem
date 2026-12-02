@@ -16,7 +16,7 @@ inject_css()
 client = require_auth()
 render_sidebar()
 
-st.markdown('<h1 style="margin:0">Disk Management</h1><p style="color:#6B7B6B;margin:2px 0 1rem;font-size:0.88rem">Disk health, usage and maintenance</p>', unsafe_allow_html=True)
+st.markdown('<h1 style="margin:0">Disk Management</h1><p style="color:#4E5B72;margin:2px 0 1rem;font-size:0.88rem">Disk health, usage and maintenance</p>', unsafe_allow_html=True)
 
 # ── Load devices ──────────────────────────────────────────────────────────────
 with st.spinner("Loading devices..."):
@@ -29,9 +29,9 @@ devices = data.get("items", [])
 if not devices:
     st.markdown(
         '<div style="text-align:center;padding:3rem;background:#FFFFFF;border-radius:12px;'
-        'border:1px solid #DDE8DD;color:#6B7B6B">'
-        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-hard-drive" style="color:#6B7B6B"></i></div>'
-        '<div style="font-size:1rem;font-weight:600;color:#1A2B1A;margin-bottom:0.4rem">No devices registered</div>'
+        'border:1px solid #D7DBE2;color:#4E5B72">'
+        '<div style="font-size:2rem;margin-bottom:0.75rem"><i class="fa-solid fa-hard-drive" style="color:#4E5B72"></i></div>'
+        '<div style="font-size:1rem;font-weight:600;color:#0F1B2D;margin-bottom:0.4rem">No devices registered</div>'
         '<div style="font-size:0.85rem">Deploy the agent to register endpoints.</div>'
         '</div>',
         unsafe_allow_html=True
@@ -52,9 +52,9 @@ disks = metrics.get("disks") or []
 if not disks:
     st.markdown(
         '<div style="text-align:center;padding:2.5rem;background:#FFFFFF;border-radius:12px;'
-        'border:1px solid #DDE8DD;color:#6B7B6B;margin-top:0.5rem">'
-        '<div style="font-size:2rem;margin-bottom:0.5rem"><i class="fa-solid fa-hard-drive" style="color:#6B7B6B"></i></div>'
-        '<div style="font-size:0.95rem;font-weight:600;color:#1A2B1A;margin-bottom:0.3rem">No disk metrics available for this device</div>'
+        'border:1px solid #D7DBE2;color:#4E5B72;margin-top:0.5rem">'
+        '<div style="font-size:2rem;margin-bottom:0.5rem"><i class="fa-solid fa-hard-drive" style="color:#4E5B72"></i></div>'
+        '<div style="font-size:0.95rem;font-weight:600;color:#0F1B2D;margin-bottom:0.3rem">No disk metrics available for this device</div>'
         '<div style="font-size:0.82rem">Disk data will appear once the agent reports metrics.</div>'
         '</div>',
         unsafe_allow_html=True
@@ -62,8 +62,8 @@ if not disks:
 else:
     # ── Gauges ────────────────────────────────────────────────────────────────
     st.markdown(
-        '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.5rem">Disk Usage</div>',
+        '<div style="font-size:0.75rem;font-weight:700;'
+        'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.5rem">Disk Usage</div>',
         unsafe_allow_html=True
     )
 
@@ -80,15 +80,15 @@ else:
         fig = go.Figure(go.Indicator(
             mode="gauge+number",
             value=pct,
-            number={"suffix": "%", "font": {"size": 22, "color": "#1A1A1A"}},
-            title={"text": mountpoint, "font": {"size": 13, "color": "#1A2B1A"}},
+            number={"suffix": "%", "font": {"size": 22, "color": "#0F1B2D"}},
+            title={"text": mountpoint, "font": {"size": 13, "color": "#0F1B2D"}},
             gauge={
-                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#DDE8DD", "tickfont": {"size": 9}},
+                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#D7DBE2", "tickfont": {"size": 9}},
                 "bar":  {"color": gauge_color, "thickness": 0.28},
-                "bgcolor": "#F4F6F4",
+                "bgcolor": "#F3F4F6",
                 "borderwidth": 0,
                 "steps": [
-                    {"range": [0,  75], "color": "#F4F6F4"},
+                    {"range": [0,  75], "color": "#F3F4F6"},
                     {"range": [75, 90], "color": "#FEF3C7"},
                     {"range": [90, 100], "color": "#FEE2E2"},
                 ],
@@ -107,16 +107,16 @@ else:
 
         with gauge_cols[idx]:
             st.markdown(
-                '<div style="background:#FFFFFF;border-radius:12px;border:1px solid #DDE8DD;'
+                '<div style="background:#FFFFFF;border-radius:12px;border:1px solid #D7DBE2;'
                 'box-shadow:0 2px 8px rgba(0,0,0,0.05);padding:0.5rem 0.5rem 0">',
                 unsafe_allow_html=True
             )
             st.plotly_chart(fig, width='stretch', config={"displayModeBar": False})
             st.markdown(
-                f'<div style="padding:0 0.75rem 0.75rem;font-size:0.78rem;color:#6B7B6B;line-height:1.7">'
-                f'<div style="display:flex;justify-content:space-between"><span>Used</span><b style="color:#1A1A1A">{used_gb:.1f} GB</b></div>'
+                f'<div style="padding:0 0.75rem 0.75rem;font-size:0.78rem;color:#4E5B72;line-height:1.7">'
+                f'<div style="display:flex;justify-content:space-between"><span>Used</span><b style="color:#0F1B2D">{used_gb:.1f} GB</b></div>'
                 f'<div style="display:flex;justify-content:space-between"><span>Free</span><b style="color:#22C55E">{free_gb:.1f} GB</b></div>'
-                f'<div style="display:flex;justify-content:space-between"><span>Total</span><b style="color:#1A1A1A">{total_gb:.1f} GB</b></div>'
+                f'<div style="display:flex;justify-content:space-between"><span>Total</span><b style="color:#0F1B2D">{total_gb:.1f} GB</b></div>'
                 f'</div>',
                 unsafe_allow_html=True
             )
@@ -125,25 +125,25 @@ else:
     # ── Summary table ─────────────────────────────────────────────────────────
     st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
     st.markdown(
-        '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.5rem">Disk Summary</div>',
+        '<div style="font-size:0.75rem;font-weight:700;'
+        'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.5rem">Disk Summary</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
         '<div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 1fr;gap:8px;'
-        'padding:0.4rem 1rem;background:#F4F6F4;border-radius:8px 8px 0 0;'
-        'border:1px solid #DDE8DD;border-bottom:none;'
-        'font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6B7B6B">'
+        'padding:0.4rem 1rem;background:#F3F4F6;border-radius:8px 8px 0 0;'
+        'border:1px solid #D7DBE2;border-bottom:none;'
+        'font-size:0.72rem;font-weight:700;color:#4E5B72">'
         '<div>Mount / Device</div><div style="text-align:right">Total</div>'
         '<div style="text-align:right">Used</div><div style="text-align:right">Free</div>'
         '<div style="text-align:right">Used %</div><div>Health</div></div>',
         unsafe_allow_html=True
     )
 
-    rows_html = '<div style="border:1px solid #DDE8DD;border-radius:0 0 8px 8px;overflow:hidden">'
+    rows_html = '<div style="border:1px solid #D7DBE2;border-radius:0 0 8px 8px;overflow:hidden">'
     for i, disk in enumerate(disks):
-        bg = "#FFFFFF" if i % 2 == 0 else "#FAFCFA"
+        bg = "#FFFFFF" if i % 2 == 0 else "#F7F8FA"
         pct = float(disk.get("percent") or 0)
         mountpoint = disk.get("mountpoint") or disk.get("device") or f"Disk {i+1}"
         total_gb = float(disk.get("total_gb") or 0)
@@ -155,11 +155,11 @@ else:
         pct_color = health_color
         rows_html += (
             f'<div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 1fr;gap:8px;'
-            f'padding:0.5rem 1rem;background:{bg};border-bottom:1px solid #EEF2EE;'
+            f'padding:0.5rem 1rem;background:{bg};border-bottom:1px solid #ECEEF2;'
             f'font-size:0.83rem;align-items:center">'
-            f'<div style="font-weight:600;color:#1A1A1A">{esc(mountpoint)}</div>'
-            f'<div style="color:#4A5A4A;text-align:right">{total_gb:.1f} GB</div>'
-            f'<div style="color:#4A5A4A;text-align:right">{used_gb:.1f} GB</div>'
+            f'<div style="font-weight:600;color:#0F1B2D">{esc(mountpoint)}</div>'
+            f'<div style="color:#3A475C;text-align:right">{total_gb:.1f} GB</div>'
+            f'<div style="color:#3A475C;text-align:right">{used_gb:.1f} GB</div>'
             f'<div style="color:#22C55E;text-align:right;font-weight:500">{free_gb:.1f} GB</div>'
             f'<div style="text-align:right;font-weight:600;color:{pct_color}">{pct:.1f}%</div>'
             f'<div>{health_b}</div>'
@@ -171,8 +171,8 @@ else:
     # ── Action buttons ────────────────────────────────────────────────────────
     st.markdown("<div style='height:1.25rem'></div>", unsafe_allow_html=True)
     st.markdown(
-        '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;'
-        'letter-spacing:0.07em;color:#6B7B6B;margin-bottom:0.5rem">Maintenance Actions</div>',
+        '<div style="font-size:0.75rem;font-weight:700;'
+        'letter-spacing:0.07em;color:#4E5B72;margin-bottom:0.5rem">Maintenance Actions</div>',
         unsafe_allow_html=True
     )
 

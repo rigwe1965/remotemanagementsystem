@@ -271,7 +271,7 @@ def create_department():
     dept = Department(
         name=name,
         description=data.get("description"),
-        color=data.get("color", "#407E3C"),
+        color=data.get("color", "#0F766E"),
     )
     db.session.add(dept)
     db.session.commit()
