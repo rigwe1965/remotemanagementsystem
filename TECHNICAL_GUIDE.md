@@ -1422,7 +1422,7 @@ COLLECTORS = {
 - [ ] Use HTTPS (nginx reverse proxy with Let's Encrypt)
 - [ ] Add Redis password: `requirepass <password>` in Memurai config
 - [ ] Rotate `ORG_REGISTRATION_TOKEN` after all agents registered
-- [ ] Change default admin password from `Admin1234!`
+- [ ] Change default admin password
 - [ ] Set up automated PostgreSQL backups
 - [ ] Move `api/reports/` to a dedicated volume outside the project root
 - [ ] Run agent as a dedicated low-privilege Windows service account (not SYSTEM)
