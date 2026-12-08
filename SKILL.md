@@ -266,7 +266,7 @@ flask db upgrade
 
 ```bash
 python seed.py
-# Creates: admin@rmm.local / Admin1234! + Default Customer + built-in scripts
+# Creates: admin@rmm.local / <your-admin-password> + Default Customer + built-in scripts
 ```
 
 ---
@@ -861,7 +861,7 @@ def to_dict(self):
 **What it is:** A permanent highest-privilege account auto-seeded at every API startup. Cannot be deleted or modified via the API or dashboard UI.
 
 **Files:**
-- `api/utils/superadmin.py` — `ensure_superadmin()`: queries for an existing `superadmin` role user; creates one if absent using `SUPERADMIN_EMAIL`/`SUPERADMIN_PASSWORD` env vars (defaults: `superadmin@rmm.local` / `SuperAdmin@RMM1`). Called from `create_app()` in `api/app.py`.
+- `api/utils/superadmin.py` — `ensure_superadmin()`: queries for an existing `superadmin` role user; creates one if absent using `SUPERADMIN_EMAIL`/`SUPERADMIN_PASSWORD` env vars (email defaults to `superadmin@rmm.local`; the password has no default and must be set). Called from `create_app()` in `api/app.py`.
 - `api/reset_superadmin.py` — CLI: `python reset_superadmin.py` (asks for the new password twice, hidden; `--generate` for a random one; never takes it as an argument). Resets password, unlocks, ends sessions and updates `SUPERADMIN_PASSWORD` in `.env` (the API re-syncs the superadmin to it at every start). No JWT needed. Use when locked out of all admin accounts.
 - `api/routes/admin.py` — PUT and DELETE endpoints return 403 `"Cannot modify superadmin account"` if target user has role `superadmin`.
 - All 9 route files — `_require_role()` helper has superadmin bypass: `if claims.get("role") == "superadmin": return None`
@@ -871,7 +871,7 @@ def to_dict(self):
 **Env vars (optional):**
 ```
 SUPERADMIN_EMAIL=superadmin@rmm.local
-SUPERADMIN_PASSWORD=SuperAdmin@RMM1
+SUPERADMIN_PASSWORD=<your-admin-password>
 ```
 
 **Emergency recovery:**
@@ -1135,7 +1135,7 @@ API_BASE_URL=http://localhost:5000
 DASHBOARD_URL=http://localhost:8501
 # Superadmin credentials (optional — override defaults)
 SUPERADMIN_EMAIL=superadmin@rmm.local
-SUPERADMIN_PASSWORD=SuperAdmin@RMM1
+SUPERADMIN_PASSWORD=<your-admin-password>
 # SMTP (optional — omit to disable email alerts)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
@@ -1207,7 +1207,7 @@ taskkill /F /PID <PID>
 |-------|-------|
 | URL | http://localhost:8501 |
 | Email | admin@rmm.local |
-| Password | Admin1234! |
+| Password | <your-admin-password> |
 
 Change password after first login.
 

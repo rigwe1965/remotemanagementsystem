@@ -107,3 +107,6 @@ google-service-account*.json
 
 # Nightly pg_dump output (backup_tasks.py default BACKUP_DIR) — raw DB dump, never commit
 backups/
+
+# Personal Claude Code permissions: saved commands can contain passwords
+.claude/settings.local.json

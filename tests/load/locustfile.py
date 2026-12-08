@@ -23,7 +23,7 @@ from locust import HttpUser, task, between, events
 #   locust -f tests/load/locustfile.py --host http://localhost:5000
 ORG_TOKEN = os.environ.get("LOAD_TEST_ORG_TOKEN", "change-this-to-match-your-env-ORG_REGISTRATION_TOKEN")
 ADMIN_EMAIL = os.environ.get("LOAD_TEST_ADMIN_EMAIL", "superadmin@rmm.local")
-ADMIN_PASSWORD = os.environ.get("LOAD_TEST_ADMIN_PASSWORD", "SuperAdmin@RMM1")
+ADMIN_PASSWORD = os.environ["LOAD_TEST_ADMIN_PASSWORD"]
 
 
 class AgentUser(HttpUser):
